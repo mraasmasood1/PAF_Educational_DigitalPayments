@@ -1,0 +1,214 @@
+<div id="recovery-summary-report" class="page-layout simple fullwidth" layout="column" ng-if="vm.IsEmailMode == false">
+    <md-progress-linear ng-if=vm.IsLoading class="md-accent" md-mode="indeterminate"></md-progress-linear>
+    <div layout="column" layout-gt-xs="row">
+
+        <md-input-container style="width:10%">
+            <label>Bank</label>
+            <md-select ng-model="vm.bankid">
+
+                <md-option ng-value=null>
+                    All
+                </md-option>
+                <md-option ng-value=1>
+                    Mezaan
+                </md-option>
+                <md-option ng-value=2>
+                    MCB
+                </md-option>
+            </md-select>
+        </md-input-container>
+        <md-input-container>
+            <label>Start Date</label>
+            <md-datepicker class="birthday-input" ng-model="vm.StartDate">
+            </md-datepicker>
+        </md-input-container>
+
+        <md-input-container>
+            <label>End Date</label>
+            <md-datepicker class="birthday-input" ng-model="vm.ToDate">
+            </md-datepicker>
+        </md-input-container>
+
+
+
+        <md-input-container>
+            <md-button ng-disabled="(vm.StartDate  == null
+                || vm.ToDate  == null
+                )" class="md-accent md-raised md-primary" ng-click="vm.GetFinanceRecoverySummaryReport()">
+                Submit
+            </md-button>
+        </md-input-container>
+
+
+
+    </div>
+
+    <div style="text-align: center" ng-if="vm.RecoverySummaryReportList.length == 0 && vm.IsLoading == false">
+        <span>No Data Found</span>
+    </div>
+    <div style="text-align: center" ng-if="vm.RecoverySummaryReportList.length > 0 && vm.IsLoading == false">
+        <!-- <md-button style="padding: 0px;height: 30px;width: 30px;" ng-click="vm.ExportToExcel('#PrintDiv')" -->
+        <md-button style="padding: 0px;height: 30px;width: 30px;" ng-click="vm.ExportToExcel('tableDivId')"
+            class="md-accent md-icon-button" aria-label="More">
+            <md-icon md-font-icon="icon-file-excel"></md-icon>
+        </md-button>
+        <md-button style="padding: 0px;height: 30px;width: 30px;" ng-click="vm.Print('PrintDiv')"
+            class="md-accent md-icon-button" aria-label="More">
+            <md-icon md-font-icon="icon-printer"></md-icon>
+        </md-button>
+        <md-input-container>
+            <md-button ng-disabled="(vm.StartDate  == null
+                    || vm.ToDate  == null
+                    )" class="md-accent md-raised md-primary" ng-click="vm.IsEmailMode = true;vm.IsEditMode = true;">
+                Email Mode
+            </md-button>
+        </md-input-container>
+    </div>
+    <div id="tableDivId">
+        <table id="PrintDiv" ng-if="vm.RecoverySummaryReportList.length > 0" class="simple" ms-responsive-table>
+            <style>
+                .yawar_heading {
+                    color: #32c5d2 !important;
+                }
+
+                .yawar_tdBorder {
+                    border: 1px solid #e7ecf1;
+                    color: black;
+                    text-align: center;
+                }
+
+                @media print {
+                    #hide_div_in_print {
+                        display: none;
+                    }
+                }
+            </style>
+            <thead>
+                <tr>
+                    <th ng-if="vm.UserInfo.UserTypeID == vm.Roles.Employee && vm.UserInfo.DesignationID == vm.Designations.Director"
+                        colspan="4">
+                        <h1 class="yawar_heading">Recovery Summary Report</h1>
+
+                    </th>
+
+                </tr>
+                <tr id="tableHeader">
+                    <th class="yawar_tdBorder yawar_heading"> Campus </th>
+                    <th class="yawar_tdBorder yawar_heading"> Account Number </th>
+                    <th class="yawar_tdBorder yawar_heading"> Paid Amount </th>
+                    <th class="yawar_tdBorder yawar_heading"> 90% Paid Amount </th>
+                    <th class="yawar_tdBorder yawar_heading"> 10% Paid Amount </th>
+                </tr>
+            </thead>
+            <tbody ng-repeat="RecoverySummaryReportObj in  vm.RecoverySummaryReportList">
+                <tr
+                    ng-if="$index == 0 || vm.RecoverySummaryReportList[$index].CmpCode != vm.RecoverySummaryReportList[$index - 1].CmpCode">
+
+                    <td class="yawar_tdBorder yawar_heading" class="yawar_tdBorder" colspan="5"
+                        style="text-align: center">
+                        <span ng-if="RecoverySummaryReportObj.CmpCode == 4"> Owned </span>
+                        <span ng-if="RecoverySummaryReportObj.CmpCode == 6"> Franchise </span>
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <td class="yawar_tdBorder">
+                        {{RecoverySummaryReportObj.CampusTitle}}
+                    </td>
+
+                    <td class="yawar_tdBorder">
+                        {{RecoverySummaryReportObj.BankAccountNumber }}
+                    </td>
+                    <td class="yawar_tdBorder">
+                        {{RecoverySummaryReportObj.InstallmentAmount | number : 0}}
+                    </td>
+
+                    <td class="yawar_tdBorder" ng-if="RecoverySummaryReportObj.CmpCode == 6">
+
+                        <span ng-if="RecoverySummaryReportObj.CmpCode == 6">
+
+                            {{ ( ( RecoverySummaryReportObj.InstallmentAmount * 90 ) / 100 ) | number : 2}}
+                        </span>
+                    </td>
+
+                    <td class="yawar_tdBorder" ng-if="RecoverySummaryReportObj.CmpCode == 6">
+                        <span ng-if="RecoverySummaryReportObj.CmpCode == 6">
+
+                            {{ ( ( RecoverySummaryReportObj.InstallmentAmount * 10 ) / 100 ) | number : 2}}
+                        </span>
+                    </td>
+
+
+
+
+                </tr>
+
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+
+
+
+
+<!-- <div id="emailBody" style="display:none"> -->
+<div ng-if="vm.IsEmailMode == true">
+
+
+    <div layout="column" layout-gt-xs="row">
+        <!-- 
+            <md-input-container  style="width:10%">
+                    <label>Bank</label>
+                    <md-select ng-model="vm.bankid">
+        
+                        <md-option ng-value=null>
+                            All
+                        </md-option>
+                        <md-option ng-value=1>
+                            Mezaan
+                        </md-option>
+                        <md-option ng-value=2>
+                            MCB
+                        </md-option>
+                    </md-select>
+                </md-input-container> -->
+        <md-input-container>
+            <label>Start Date</label>
+            <md-datepicker class="birthday-input" ng-model="vm.StartDate">
+            </md-datepicker>
+        </md-input-container>
+
+        <md-input-container>
+            <label>End Date</label>
+            <md-datepicker class="birthday-input" ng-model="vm.ToDate">
+            </md-datepicker>
+        </md-input-container>
+        <md-input-container>
+            <md-button ng-disabled="(vm.StartDate  == null
+                            || vm.ToDate  == null
+                            )" class="md-accent md-raised md-primary" ng-click="vm.SendEmail()">
+                Send Email
+            </md-button>
+        </md-input-container>
+
+        <md-input-container>
+            <md-button ng-disabled="(vm.StartDate  == null
+                            || vm.ToDate  == null
+                            )" class="md-accent md-raised md-primary" ng-click="vm.IsEmailMode = false">
+                Report Mode
+            </md-button>
+        </md-input-container>
+
+
+
+    </div>
+
+    <div id="emailBody">
+        <ng-include src="'app/main/finance-reports/recovery-summary-report/HtmlTemplates/recovery_summary_email.html'"
+            style="width:100%;"></ng-include>
+    </div>
+</div>

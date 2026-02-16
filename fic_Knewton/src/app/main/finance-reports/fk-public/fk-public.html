@@ -1,0 +1,230 @@
+<div id="fk-public" class="page-layout simple fullwidth" layout="column">
+    <md-progress-linear ng-if=vm.IsLoading class="md-accent" md-mode="indeterminate"></md-progress-linear>
+        <!-- HEADER -->
+        <div class="header md-accent-bg" layout="row" layout-align="space-between"
+        style="height: 68px;min-height: 68px;max-height: 68px;">
+        <!-- <div layout="column" layout-align="space-between">
+            <div class="title" style="font-size:15px;">Student Package Detail</div>
+
+
+        </div> -->
+        <div flex="15">
+            <div class="title" style="font-size:15px;">Search Challan</div>
+
+        </div>
+
+        <div flex="85">
+           
+               
+                <span style="background-color: white;padding: 14px;">
+                    <input type="text" class="yawar_input" ng-model="vm.SearchQuery" placeholder="Search">
+                    
+                </span>
+            
+        </div>
+    </div>
+    <!-- / HEADER -->
+    <div style="margin-left:20px">
+        <div layout="column" layout-gt-xs="row">
+
+            <md-input-container style="width:30%" ng-if="vm.UserInfo.UserTypeID == vm.Roles.Employee && (vm.UserInfo.DesignationID == vm.Designations.Director || vm.UserInfo.DesignationID == vm.Designations.CooprateAccounts)">
+                <label>Campus</label>
+                <!-- <md-select ng-model="vm.CampusID" ng-change="vm.CampusChanged()"> -->
+                <md-select ng-model="vm.Campus" ng-change="vm.CampusChanged()">
+                    <md-option ng-value="company" ng-repeat="company in vm.CampusList">
+                        {{company.CampusTitle}}
+                    </md-option>
+                </md-select>
+            </md-input-container>
+            
+
+            <md-input-container style="width:20%">
+                <label>Start Date</label>
+                <md-datepicker class="birthday-input" ng-model="vm.StartDate">
+                </md-datepicker>
+            </md-input-container>
+
+            <md-input-container style="width:20%">
+                <label>End Date</label>
+                <md-datepicker class="birthday-input" ng-model="vm.ToDate">
+                </md-datepicker>
+            </md-input-container>
+
+            <md-input-container style="width:20%">
+                <label>Paid Status</label>
+                <md-select ng-model="vm.PaidFlag">
+
+                    <md-option ng-value=true>
+                        Paid
+                    </md-option>
+                    <md-option ng-value=false>
+                        Not Paid
+                    </md-option>
+                </md-select>
+            </md-input-container>
+
+           
+
+            <md-input-container>
+                <md-button ng-disabled="vm.CampusID == null" class="md-accent md-raised md-primary"
+                    ng-click="vm.GetExcelDataByCampusID()">
+                    Submit
+                </md-button>
+            </md-input-container>
+        </div>
+
+
+        
+    </div>
+    <!-- <div style="text-align: center" ng-if="vm.ExcelDataList.length == 0 && vm.IsLoading == false">
+        <span>No Data Found</span>
+    </div> -->
+    <!-- ng-if="vm.ExcelDataList.length > 0" -->
+    <div style="text-align: center" ng-if="vm.isSubmitted == true && vm.IsLoading == false">
+        <!-- <md-button style="padding: 0px;height: 30px;width: 30px;" ng-click="vm.ExportToExcel('#PrintDiv')" -->
+        <md-button style="padding: 0px;height: 30px;width: 30px;" ng-click="vm.ExportToExcel('tableDivId')"
+            class="md-accent md-icon-button" aria-label="More">
+            <md-icon md-font-icon="icon-file-excel"></md-icon>
+        </md-button>
+        <md-button style="padding: 0px;height: 30px;width: 30px;" ng-click="vm.Print('PrintDiv')"
+            class="md-accent md-icon-button" aria-label="More">
+            <md-icon md-font-icon="icon-printer"></md-icon>
+        </md-button>
+    </div>
+
+    <!-- ng-if="vm.ExcelDataList.length > 0" -->
+    <div id="tableDivId">
+        <table style="width:100%" ng-if="vm.isSubmitted == true" id="PrintDiv" class="simple" ms-responsive-table>
+            <style>
+                .yawar_heading {
+                    color: #32c5d2 !important;
+                }
+
+                .yawar_tdBorder {
+                    border: 1px solid #e7ecf1;
+                    color: black;
+                    text-align: center;
+                }
+
+                .HouseTd:parent {
+                    background-color: lightblue;
+                }
+
+                @media print {
+                    #hide_div_in_print {
+                        display: none;
+                    }
+                }
+            </style>
+            <thead>
+                <tr>
+                    <th colspan="8">
+                        <h1 class="yawar_heading">Challans Detail(fk-Public Report)</h1>
+                        <b>
+                            Total :
+                        </b>
+                        <span>
+                            {{vm.ExcelDataList.length}}
+                        </span>
+                        <br>
+                        (
+                        <span style="color: lightblue"> {{vm.StartDate | date}} </span>
+                        to
+                        <span style="color: lightblue"> {{vm.ToDate | date}} </span>
+                        )
+                        <br>
+                        {{vm.SelectedCampusName}}
+                    </th>
+                    <th class="yawar_heading">
+                        <b> Total Amount: {{ vm.TotalAmount }} </b>
+                    </th>
+                    <th colspan="5">
+
+                    </th>
+                </tr>
+                <tr id="tableHeader">
+                    <th class="yawar_tdBorder yawar_heading"> <b> FEEMONTH</b> </th>
+                    <th class="yawar_tdBorder yawar_heading"> <b> CAMPUS</b> </th>
+                    <th class="yawar_tdBorder yawar_heading"> <b> ROLLNUMBER</b> </th>
+                    <th class="yawar_tdBorder yawar_heading"> <b> CHALLANNUMBER</b> </th>
+                    <th class="yawar_tdBorder yawar_heading"> <b> STUDENTNAME</b> </th>
+                    <th class="yawar_tdBorder yawar_heading"> <b> FATHERNAME</b> </th>
+                    <th class="yawar_tdBorder yawar_heading"> <b> STANDARDCLASS</b> </th>
+                    <th class="yawar_tdBorder yawar_heading"> <b> MONTHLYQUARTERLY</b> </th>
+                    <th class="yawar_tdBorder yawar_heading"> <b> TUTIONFEE</b> </th>
+                    <th class="yawar_tdBorder yawar_heading"> <b> LATEPAYCHARGES</b> </th>
+                    <th class="yawar_tdBorder yawar_heading"> <b> MISCCHARGES</b> </th>
+                    <th class="yawar_tdBorder yawar_heading"> <b> OTHERS</b> </th>
+                    <th class="yawar_tdBorder yawar_heading"> <b> TAXAMOUNT</b> </th>
+                    <th class="yawar_tdBorder yawar_heading"> <b> FEEBEFOREDUEDATE</b> </th>
+                    <th class="yawar_tdBorder yawar_heading"> <b> DUEDATE</b> </th>
+                    <th class="yawar_tdBorder yawar_heading"> <b> FEEAFTERDUEDATE</b> </th>
+                    
+                </tr>
+            </thead>
+            <tbody>
+                <tr ng-repeat="ExcelData in  vm.ExcelDataList | filter:vm.SearchQuery" >
+
+
+                    
+
+
+ 
+                    <td class="yawar_tdBorder">
+                        {{ExcelData.FEEMONTH | date}}
+                    </td>
+                    <td class="yawar_tdBorder">
+                        {{ExcelData.CAMPUS }}
+                    </td>
+                    <td class="yawar_tdBorder">
+                        {{ExcelData.ROLLNUMBER }}
+                    </td>
+                    <td class="yawar_tdBorder">
+                        {{ExcelData.CHALLANNUMBER }}
+                    </td>
+                    <td class="yawar_tdBorder">
+                        {{ExcelData.STUDENTNAME }}
+                    </td>
+                    <td class="yawar_tdBorder">
+                        {{ExcelData.FATHERNAME }}
+                    </td>
+                    <td class="yawar_tdBorder">
+                        {{ExcelData.STANDARDCLASS }}
+                    </td>
+                    <td class="yawar_tdBorder">
+                        {{ExcelData.MONTHLYQUARTERLY }}
+                    </td>
+                    <td class="yawar_tdBorder">
+                        {{ExcelData.TUTIONFEE  }}
+                    </td>
+                    <td class="yawar_tdBorder">
+                        {{ExcelData.LATEPAYCHARGES   }}
+                    </td>
+                    <td class="yawar_tdBorder">
+                        {{ExcelData.MISCCHARGES   }}
+                    </td>
+                    <td class="yawar_tdBorder">
+                        {{ExcelData.OTHERS  }}
+                    </td>
+                    <td class="yawar_tdBorder">
+                        {{ExcelData.TAXAMOUNT  }}
+                    </td>
+                    <td class="yawar_tdBorder">
+                        {{ExcelData.FEEBEFOREDUEDATE  }}
+                    </td>
+                    <td class="yawar_tdBorder">
+                        {{ExcelData.DUEDATE | date }}
+                    </td>
+                    <td class="yawar_tdBorder" ng-init="vm.TotalAmount = vm.TotalAmount + ExcelData.FEEAFTERDUEDATE">
+                        {{ExcelData.FEEAFTERDUEDATE  }}
+                    </td>
+                 
+
+
+
+                </tr>
+
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,388 @@
+<div id="forms" class="page-layout simple fullwidth doc-page" layout="column">
+
+    <!-- HEADER -->
+    <div class="header md-accent-bg" layout="row" layout-align="space-between"
+        style="height: 68px;min-height: 68px;max-height: 68px;">
+        <!-- <div layout="column" layout-align="space-between">
+            <div class="title" style="font-size:15px;">Student Package Detail</div>
+
+
+        </div> -->
+        <div flex="15">
+            <div class="title" style="font-size:15px;">Student Package Detail</div>
+
+        </div>
+
+        <div flex="85">
+            <form ng-submit="vm.GetStudentPackageDetailByStudentID()">
+                <md-icon ng-click="vm.GetStudentPackageDetailByStudentID()" md-menu-align-target
+                    md-font-icon="icon-magnify" class="icon s24"></md-icon>
+                <span style="background-color: white;padding: 14px;">
+                    <input type="text" class="yawar_input" ng-model="vm.Student_id" placeholder="Search">
+                    <input type="submit" style="display: none">
+                </span>
+            </form>
+        </div>
+    </div>
+    <!-- / HEADER -->
+
+    <!-- CONTENT -->
+    <div class="content" layout="column" ng-if=" vm.StudentInstallmentList.length > 0">
+        <md-progress-linear ng-if="vm.StudentDetailLoder" class="md-accent " md-mode="indeterminate">
+        </md-progress-linear>
+        <table ng-if="vm.StudentDetailLoder ==false" class="simple" ms-responsive-table>
+            <thead>
+                <tr>
+                    <th class="yawar_tdBorder" colspan="2">
+
+                        <img width="60" src="{{vm.instituteLogo+vm.StudentInstallmentList[0].InstituteLogo}}">
+                    </th>
+                    <th class="yawar_tdBorder" colspan="3">
+                        <h1 class="yawar_heading">STUDENT INFORMATION
+
+                        </h1>
+
+                    </th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+
+                    <td class="yawar_tdBorder">
+                        <b> Name </b>
+                    </td>
+                    <td class="yawar_tdBorder">
+                       {{vm.StudentInstallmentList[0].vcStudentName}}
+                    </td>
+
+                    <td class="yawar_tdBorder">
+                        <b > Father Name </b>
+                      
+                    </td>
+                    <td class="yawar_tdBorder">
+                        {{vm.StudentInstallmentList[0].vcFatherName}}
+                    </td>
+                    <td rowspan="4" class="yawar_tdBorder">
+                        <img width="60" src="{{ vm.UploadedUserImagesUrl+ vm.StudentInstallmentList[0].DisplayPicture}}">
+                    </td>
+
+                </tr>
+                <tr>
+
+                    <td class="yawar_tdBorder">
+                        <b> Student ID </b>
+                    </td>
+                    <td class="yawar_tdBorder">
+                        {{ vm.StudentInstallmentList[0].intStudentID }}
+                    </td>
+
+                    <td class="yawar_tdBorder">
+                        <b>Group</b>
+                    </td>
+                    <td class="yawar_tdBorder">
+                        {{ vm.StudentInstallmentList[0].vcGroupName }}
+                    </td>
+
+
+                </tr>
+                <tr>
+
+                    <td class="yawar_tdBorder">
+                        <b> Campus </b>
+                    </td>
+                    <td class="yawar_tdBorder">
+                        <!-- {{ vm.StudentInstallmentList[0].AdmissionQueryCampusTitle }} -->
+                        {{ vm.StudentInstallmentList[0].CampusTitle }}
+                    </td>
+
+                    <td class="yawar_tdBorder">
+                        <b> Class Name </b>
+                    </td>
+                    <td class="yawar_tdBorder">
+                        <span> {{vm.StudentInstallmentList[0].vcClassName }}
+                            {{vm.StudentInstallmentList[0].vcSectionName }}
+                        
+                        </span>
+
+
+                        <!-- <md-icon ng-if=" vm.isStudentEditable == true && vm.isProgrammeEdit == false"
+                            ng-click="vm.isProgrammeEdit = true;vm.ChangePrograme();" md-font-set="icon-pencil">
+                        </md-icon> -->
+                        
+                        
+                        
+                        <!-- 
+                        <md-icon ng-if=" vm.isStudentEditable == true && vm.isProgrammeEdit == false && vm.isINtermidateStudent == true" ng-click="vm.isProgrammeEdit = true;vm.ChangePrograme();"
+                            md-font-set="icon-pencil"></md-icon> -->
+
+                        <!-- <md-button ng-if="vm.isProgrammeEdit == true && vm.SelectedReasonId != null" class="md-accent md-raised md-primary"
+                            ng-click="vm.isProgrammeEdit = false;vm.EditInstallment(vm.Constants.EditInstallmentAmount)">
+                            <span>Save</span>
+                        </md-button> -->
+
+
+                    </td>
+
+
+                </tr>
+
+                <!-- <tr>
+
+                    <td class="yawar_tdBorder">
+                        <b> Status </b>
+                    </td>
+                    <td class="yawar_tdBorder">
+
+                        <span class="yawar_div_Rejected" ng-if="vm.StudentInstallmentList[0].Left_Flag"> Left</span>
+                        <span class="yawar_div_Rejected" ng-if="vm.StudentInstallmentList[0].StruckOff_Flag">Struck
+                            off</span>
+                        <span class="yawar_div_Rejected" ng-if="vm.StudentInstallmentList[0].Passout_Flag">Pass Out </span>
+                        <span class="yawar_div_Approved"
+                            ng-if="vm.StudentInstallmentList[0].StruckOff_Flag == false && vm.StudentInstallmentList[0].Left_Flag == false && vm.StudentInstallmentList[0].Passout_Flag == false ">Active</span>
+
+                    </td>
+
+                    <td class="yawar_tdBorder">
+                        <b>Roll Number</b>
+                    </td>
+                    <td class="yawar_tdBorder">
+                        {{vm.StudentInstallmentList[0].StudentStageRollNumber}}
+
+                    </td>
+
+
+                </tr> -->
+
+            </tbody>
+        </table>
+        <br>
+        <br>
+        <br>
+
+        <!-- <table ng-if="vm.StudentDetailLoder ==false" class="simple" ms-responsive-table>
+
+            <thead>
+                <tr>
+                    <th colspan="8">
+                        <h1 class="yawar_heading">Package Information</h1>
+                        <div>
+                            <b>Total Package </b>: {{vm.StudentInstallmentList[0].PackageTotalAmount}}
+                        
+                            <md-icon
+                                ng-if="vm.isStudentEditable == true && (vm.IsAllInstallmentsPaid == false || vm.MaxPartWisePaidAmountSum == 0) && (vm.isPackageEdit == false && vm.StudentInstallmentList[0].AdmissionTypeID == vm.AdmissionTypes.Regular )"
+                                ng-click="vm.isPackageEdit = true;vm.EnableEditMode();" md-font-set="icon-pencil">
+                            </md-icon>
+
+                            <md-button ng-disabled="vm.EditAdmissionDiscount > vm.StudentInstallmentList[0].AdmissionFee 
+                                    ||  vm.EditAdmissionDiscount < 0
+                                    ||  vm.EditTutionDiscount < 0
+                                    ||  vm.EditMiscDiscount < 0
+                                    ||  vm.EditMiscDiscount > vm.StudentInstallmentList[0].MiscFee
+                                    ||  vm.EditTutionDiscount > vm.StudentInstallmentList[0].TutionFee"
+                                ng-if="vm.isPackageEdit == true && vm.SelectedReasonId != null"
+                                class="md-accent md-raised md-primary"
+                                ng-click="vm.isPackageEdit = false;vm.EditInstallment(vm.Constants.EditPackage)">
+
+                                <span>Save</span>
+
+
+                            </md-button>
+                            <div style="text-align:center">
+                                <h2 style="text-align: center;background-color: #ff0000c9;color: white;border-radius: 46px;width: 31%;margin: 0 auto;"
+                                    ng-if=" vm.EditAdmissionDiscount > vm.StudentInstallmentList[0].AdmissionFee 
+                                        ||  vm.EditAdmissionDiscount < 0
+                                        ||  vm.EditTutionDiscount < 0
+                                        ||  vm.EditMiscDiscount < 0
+                                        ||  vm.EditMiscDiscount > vm.StudentInstallmentList[0].MiscFee
+                                        ||  vm.EditTutionDiscount > vm.StudentInstallmentList[0].TutionFee">
+                                    Please Enter Valid Discount Values
+                                </h2>
+                                <h2 style="text-align: center;background-color: #8deeee;font-style: italic;color: black;border-radius: 46px;width: 70%;margin: 0 auto;"
+                                    ng-if="vm.IsAllInstallmentsPaid == true && vm.isStudentEditable == true && vm.MaxPartWisePaidAmountSum != 0">
+                                    Note : Package cannot be changed because all installments have been paid already
+                                </h2>
+                                <h2 style="text-align: center;background-color: #8deeee;font-style: italic;color: black;border-radius: 46px;width: 45%;margin: 0 auto;"
+                                    ng-if="vm.isAllInstallmentPaidOfAnyPart == true && (vm.IsAllInstallmentsPaid == false || vm.MaxPartWisePaidAmountSum == 0) && vm.isStudentEditable == true">
+                                    Note : Min Package amount allowed   = {{vm.MaxPackageLimitAllowed}} 
+                                </h2>
+                             
+                                <h2 style="text-align: center;background-color: #8deeee;font-style: italic;color: black;border-radius: 46px;width: 45%;margin: 0 auto;"
+                                    ng-if="vm.isAllInstallmentPaidOfAnyPart == false && vm.IsAllInstallmentsPaid == false && vm.isStudentEditable == true">
+                                    Note : Min Package amount allowed   = {{vm.MaxPartWisePaidAmountSum}} 
+                                </h2>
+                            </div>
+                        </div>
+
+                    </th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+
+                    <td class="yawar_tdBorder">
+                        <b> Admission Fee </b>
+                    </td>
+                    <td class="yawar_tdBorder">
+                        {{ vm.StudentInstallmentList[0].AdmissionFee }}
+                    </td>
+
+                    <td class="yawar_tdBorder">
+                        <b> Misc Fee</b>
+                    </td>
+                    <td class="yawar_tdBorder">
+                        <span
+                            ng-if="vm.StudentInstallmentList[0].MiscFee != null">{{ vm.StudentInstallmentList[0].MiscFee }}</span>
+                        <span ng-if="vm.StudentInstallmentList[0].MiscFee == null"> 0 </span>
+                    </td>
+
+                    <td class="yawar_tdBorder">
+                        <b> Tuition Fee</b>
+                    </td>
+                    <td class="yawar_tdBorder">
+                        {{ vm.StudentInstallmentList[0].TutionFee }}
+                    </td>
+                    <td class="yawar_tdBorder">
+                        <b> Total Fee</b>
+                    </td>
+                    <td class="yawar_tdBorder">
+                        {{ vm.StudentInstallmentList[0].AdmissionFee + vm.StudentInstallmentList[0].MiscFee +
+                        vm.StudentInstallmentList[0].TutionFee }}
+                    </td>
+
+
+                </tr>
+                <tr>
+
+                    <td class="yawar_tdBorder">
+                        <b> Admission Discount</b>
+                    </td>
+                    <td class="yawar_tdBorder">
+                        {{ vm.StudentInstallmentList[0].AdmissionDiscount }}
+                        <md-input-container ng-if="vm.isPackageEdit == true" flex="100" flex-gt-xs="50">
+                            <input type="number" name="AdmissionDiscount" ng-model="vm.EditAdmissionDiscount">
+                        </md-input-container>
+
+
+                    </td>
+
+
+
+                    <td class="yawar_tdBorder">
+                        <b> Misc Discount</b>
+                    </td>
+                    <td class="yawar_tdBorder">
+                        {{ vm.StudentInstallmentList[0].MiscDiscount }}
+                        <md-input-container ng-if="vm.isPackageEdit == true" flex="100" flex-gt-xs="50">
+                            <input type="number" name="MiscDiscount" ng-model="vm.EditMiscDiscount">
+                        </md-input-container>
+                    </td>
+
+                    <td class="yawar_tdBorder">
+                        <b> Tuition Discount</b>
+                    </td>
+                    <td class="yawar_tdBorder">
+                        {{ vm.StudentInstallmentList[0].TutionDiscount }}
+                        <md-input-container ng-if="vm.isPackageEdit == true" flex="100" flex-gt-xs="50">
+                            <input type="number" name="TutionDiscount" ng-model="vm.EditTutionDiscount">
+                        </md-input-container>
+                    </td>
+                    <td class="yawar_tdBorder">
+                        <b> Total Discount</b>
+                    </td>
+                    <td class="yawar_tdBorder">
+                        {{ vm.StudentInstallmentList[0].AdmissionDiscount + vm.StudentInstallmentList[0].MiscDiscount +
+                        vm.StudentInstallmentList[0].TutionDiscount}}
+                    </td>
+
+
+                </tr>
+                <tr>
+
+                    <td class="yawar_tdBorder">
+                        <b> Admission Payable </b>
+                    </td>
+                    <td class="yawar_tdBorder">
+                        {{ vm.StudentInstallmentList[0].AdmissionFee - vm.StudentInstallmentList[0].AdmissionDiscount }}
+                    </td>
+
+                    <td class="yawar_tdBorder">
+                        <b>Misc Payable</b>
+                    </td>
+                    <td class="yawar_tdBorder">
+                        {{ vm.StudentInstallmentList[0].MiscFee - vm.StudentInstallmentList[0].MiscDiscount }}
+                    </td>
+
+                    <td class="yawar_tdBorder">
+                        <b> Tuition Payable</b>
+                    </td>
+                    <td class="yawar_tdBorder">
+                        {{ vm.StudentInstallmentList[0].TutionFee - vm.StudentInstallmentList[0].TutionDiscount }}
+                    </td>
+                    <td class="yawar_tdBorder">
+                        <b> Total Payable</b>
+                    </td>
+                    <td class="yawar_tdBorder">
+                        {{ vm.StudentInstallmentList[0].PackageTotalAmount }}
+                    </td>
+
+
+                </tr>
+            </tbody>
+
+        </table> -->
+
+        <br>
+        <br>
+
+        <!-- <span ng-if="vm.ShowEditReason == true && vm.isStudentEditable == true &&vm.StudentDetailLoder ==false">
+            <md-input-container flex>
+                <label>Reason</label>
+                <md-select id="EditReason" ng-model="vm.SelectedReasonId" placeholder="Select Reason" required>
+                    <md-option ng-repeat="reason in vm.EditReasonList" ng-value="reason.ReasonID">{{reason.Description}}
+                    </md-option>
+                </md-select>
+            </md-input-container>
+        </span> -->
+
+        <!-- <div ng-if="vm.StudentInstallmentList[0].IsInstallmentCreated == false && vm.StudentInstallmentList[0].Left_Flag == false && vm.StudentInstallmentList[0].Passout_Flag == false">
+            <ng-include src="'app/main/package-info/htmlTemplates/Installment/create-installment.html'"
+                style="width:100%;"></ng-include>
+        </div> -->
+
+
+        <!-- <div style="background-color: red;color:white;text-align: center;height: 35px;padding-top: 10px;" ng-if="vm.StudentInstallmentList[0].IsInstallmentCreated == false && vm.StudentInstallmentList[0].ProgramConstantID == null">
+           Cannot Create installments Something Went Wrong
+        </div> -->
+
+        <div ng-if="vm.StudentInstallmentList.length > 0">
+            <!-- <div > -->
+            <ng-include src="'app/main/package-info/htmlTemplates/Installment/view-installment.html'"
+                style="width:100%;"></ng-include>
+        </div>
+
+        <div id="Print-challan-div" style="display: none">
+            <ng-include src="'app/main/package-info/htmlTemplates/Challan/challan.html'" style="width:100%;">
+            </ng-include>
+        </div>
+
+        <br>
+        <br>
+        <br>
+
+        <!-- <div ng-if="vm.ApprovalHistoryList.length > 0 ">
+            <ng-include src="'app/main/package-info/htmlTemplates/ApprovalHistory/ApprovalHistory.html'"
+                style="width:100%;"></ng-include>
+        </div> -->
+
+
+
+
+
+    </div>
+    <!-- / CONTENT -->
+
+</div>

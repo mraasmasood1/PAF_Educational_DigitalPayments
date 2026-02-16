@@ -1,0 +1,136 @@
+<table ng-if="vm.ApprovalHistoryList.length > 0" class="simple" style="background-color:white" ms-responsive-table>
+    <thead>
+        <tr>
+            <th colspan="16">
+                <h1 class="yawar_heading">Student Approvals </h1>
+            </th>
+        </tr>
+        <tr>
+            <th class="yawar_tdBorder">Sr#</th>
+            <th class="yawar_tdBorder">Approval Type</th>
+            <th class="yawar_tdBorder">Status</th>
+            <th class="yawar_tdBorder">Student Id</th>
+            <th class="yawar_tdBorder">Challan Number</th>
+            <th class="yawar_tdBorder">Student Name</th>
+            <th class="yawar_tdBorder">Father Name</th>
+            <th class="yawar_tdBorder"> <b> old Value </b></th>
+            <th class="yawar_tdBorder"> <b> New Value</b> </th>
+            <!-- <th class="yawar_tdBorder"> old Programme </th>
+            <th class="yawar_tdBorder"> New Programme </th>
+            <th class="yawar_tdBorder"> old Pkg Discount </th>
+            <th class="yawar_tdBorder"> New Pkg Discount </th>
+            <th class="yawar_tdBorder">old Due Date</th>
+            <th class="yawar_tdBorder">New Due Date</th>
+            <th class="yawar_tdBorder">old Installment Amount</th>
+            <th class="yawar_tdBorder">New Installment Amount</th>
+            <th class="yawar_tdBorder">Installment Discount</th>
+            <th class="yawar_tdBorder"> Fine Discount</th> -->
+        </tr>
+
+    </thead>
+
+    <tbody>
+        <tr ng-repeat="ApprovalHistoryObj in vm.ApprovalHistoryList ">
+
+            <td class="yawar_tdBorder">
+                {{$index + 1}}
+            </td>
+            <td class="yawar_tdBorder">
+                {{ApprovalHistoryObj.HistoryTypeTitle}}
+            </td>
+            <td class="yawar_tdBorder">
+
+                <span ng-if="(ApprovalHistoryObj.ApprovedByDirectorStatus == null && ApprovalHistoryObj.ApprovedByPrincipalStatus == null) || (ApprovalHistoryObj.ApprovedByDirectorStatus == null && ApprovalHistoryObj.ApprovedByPrincipalStatus == true)" class="yawar_div_Pending">
+                    Pending
+                </span>
+                <span ng-if="ApprovalHistoryObj.ApprovedByDirectorStatus == true" class="yawar_div_Approved">
+                    Approved
+                </span>
+                <span ng-if="ApprovalHistoryObj.ApprovedByDirectorStatus == false
+                                || ApprovalHistoryObj.ApprovedByPrincipalStatus == false" class="yawar_div_Rejected">
+                    Rejected
+                </span>
+            </td>
+            <td class="yawar_tdBorder">
+                {{ ApprovalHistoryObj.OracleStudentID }}
+            </td>
+            <td class="yawar_tdBorder">
+                <span ng-if="ApprovalHistoryObj.ChallanNumber != null">
+                    {{ ApprovalHistoryObj.ChallanNumber }}
+                </span>
+                <span ng-if="ApprovalHistoryObj.ChallanNumber == null">
+                    N/A
+                </span>
+            </td>
+            <td class="yawar_tdBorder">
+                {{ApprovalHistoryObj.StudentFirstName}} {{ApprovalHistoryObj.StudentLastName}}
+            </td>
+            <td class="yawar_tdBorder">
+                    
+                {{ApprovalHistoryObj.FatherFirstName}} {{ApprovalHistoryObj.FatherLastName}}
+            </td>
+            <td class="yawar_tdBorder" ng-if="ApprovalHistoryObj.HistoryTypeID == vm.HistoryTypes.Student_Program_Change">
+                <span>
+                    {{ApprovalHistoryObj.PreviousProgramTitle}}
+                </span>
+            </td>
+            <td class="yawar_tdBorder" ng-if="ApprovalHistoryObj.HistoryTypeID == vm.HistoryTypes.Student_Program_Change">
+                {{ApprovalHistoryObj.NewProgramTitle}}
+            </td>
+
+            <td class="yawar_tdBorder" ng-if="ApprovalHistoryObj.HistoryTypeID == vm.HistoryTypes.StudentPackageRevision">
+                <span>
+                    {{ ApprovalHistoryObj.TotalFees - ( (ApprovalHistoryObj.PreviousAdmissionDiscount )
+                    +(ApprovalHistoryObj.PreviousMiscDiscount ) +
+                    (ApprovalHistoryObj.PreviousTutionDiscount) )}}
+                </span>
+            </td>
+
+            <td class="yawar_tdBorder" ng-if="ApprovalHistoryObj.HistoryTypeID == vm.HistoryTypes.StudentPackageRevision">
+                <span>
+
+                    {{ ApprovalHistoryObj.TotalFees - ( (ApprovalHistoryObj.NewAdmissionDiscount )
+                    +(ApprovalHistoryObj.NewMiscDiscount ) +
+                    (ApprovalHistoryObj.NewTutionDiscount ) )}}
+                </span>
+            </td>
+            <td class="yawar_tdBorder" ng-if="ApprovalHistoryObj.HistoryTypeID == vm.HistoryTypes.InstallmentDueDate">
+                <span>
+                    {{ ApprovalHistoryObj.PreviousInstallmentDueDate | date}}</span>
+            </td>
+            <td class="yawar_tdBorder" ng-if="ApprovalHistoryObj.HistoryTypeID == vm.HistoryTypes.InstallmentDueDate">
+                <span>
+                    {{ ApprovalHistoryObj.InstallmentDueDate | date }} </span>
+            </td>
+            <td class="yawar_tdBorder" ng-if="ApprovalHistoryObj.HistoryTypeID == vm.HistoryTypes.InstallmentAmountRevision">
+                {{ ApprovalHistoryObj.PreviousInstallmentAmount }}
+            </td>
+            <td class="yawar_tdBorder" ng-if="ApprovalHistoryObj.HistoryTypeID == vm.HistoryTypes.InstallmentAmountRevision">
+                {{ ApprovalHistoryObj.NewInstallmentAmount }}
+            </td>
+            <td class="yawar_tdBorder" ng-if="ApprovalHistoryObj.HistoryTypeID == vm.HistoryTypes.InstallmentDiscount">
+
+            </td>
+            <td class="yawar_tdBorder" ng-if="ApprovalHistoryObj.HistoryTypeID == vm.HistoryTypes.InstallmentDiscount">
+                {{ ApprovalHistoryObj.InstallmentDiscount }}
+            </td>
+
+            <td class="yawar_tdBorder" ng-if="ApprovalHistoryObj.HistoryTypeID == vm.HistoryTypes.InstallmentFineDiscount || ApprovalHistoryObj.HistoryTypeID == vm.HistoryTypes.InstallmentFineWaveOff">
+                    {{ ApprovalHistoryObj.FineAmount }}   
+            </td>
+            <td class="yawar_tdBorder" ng-if="ApprovalHistoryObj.HistoryTypeID == vm.HistoryTypes.InstallmentFineDiscount || ApprovalHistoryObj.HistoryTypeID == vm.HistoryTypes.InstallmentFineWaveOff">
+                {{ ApprovalHistoryObj.FineDiscount }}
+            </td>
+            <td class="yawar_tdBorder" ng-if="ApprovalHistoryObj.HistoryTypeID == vm.HistoryTypes.StudentStruckOff || ApprovalHistoryObj.HistoryTypeID == vm.HistoryTypes.StudentLeft">
+
+            </td>
+            <td class="yawar_tdBorder" ng-if="ApprovalHistoryObj.HistoryTypeID == vm.HistoryTypes.StudentStruckOff || ApprovalHistoryObj.HistoryTypeID == vm.HistoryTypes.StudentLeft">
+
+            </td>
+
+
+
+        </tr>
+
+    </tbody>
+</table>

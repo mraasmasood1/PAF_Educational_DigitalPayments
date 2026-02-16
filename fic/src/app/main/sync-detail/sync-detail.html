@@ -1,0 +1,139 @@
+<div id="sync-detail" class="page-layout simple fullwidth doc-page" layout="column">
+
+    <!-- HEADER -->
+    <div class="header md-accent-bg" layout="row" layout-align="space-between"
+        style="height: 68px;min-height: 68px;max-height: 68px;">
+ 
+
+
+         
+        <div flex="15">
+            <div class="title" style="font-size:15px;">Sync Detal</div>
+
+        </div>
+
+        <!-- <div flex="85">
+            <form ng-submit="vm.GetChallanDetailByFeeInstallmentID()">
+                <md-icon ng-click="vm.GetChallanDetailByFeeInstallmentID()" md-menu-align-target
+                    md-font-icon="icon-magnify" class="icon s24"></md-icon>
+                <span style="background-color: white;padding: 14px;">
+                    <input type="text" class="yawar_input" ng-model="vm.intBillID" placeholder="Search">
+                    <input type="submit" style="display: none">
+                </span>
+            </form>
+        </div> -->
+    </div>
+    <!-- / HEADER -->
+
+    <!-- CONTENT -->
+    <div class="content" layout="column">
+        <md-progress-linear ng-if="vm.ChallanDetailLoder == true" class="md-accent "
+            md-mode="indeterminate">
+        </md-progress-linear>
+
+        <div style="text-align: center" ng-if="vm.LastSyncList.length == 0 && vm.IsLoading == false">
+            <span>No Data Found</span>
+        </div>
+        <!-- <div style="text-align: center" ng-if="vm.LastSyncList.length > 0 && vm.IsLoading == false">
+           
+            <md-button style="padding: 0px;height: 30px;width: 30px;" ng-click="vm.ExportToExcel('#PrintDiv')"
+                class="md-accent md-icon-button" aria-label="More">
+                <md-icon md-font-icon="icon-file-excel"></md-icon>
+            </md-button>
+            <md-button style="padding: 0px;height: 30px;width: 30px;" ng-click="vm.Print('PrintDiv')"
+                class="md-accent md-icon-button" aria-label="More">
+                <md-icon md-font-icon="icon-printer"></md-icon>
+            </md-button>
+        </div> -->
+    
+    
+        <table id="PrintDiv" ng-if="vm.LastSyncList.length > 0" class="simple" ms-responsive-table>
+            <style>
+                .yawar_heading {
+                    color: #32c5d2 !important;
+                }
+    
+                .yawar_tdBorder {
+                    border: 1px solid #e7ecf1;
+                    color: black;
+                    text-align: center;
+                }
+    
+                @media print {
+                    .hide_div_in_print {
+                        display: none;
+                    }
+                }
+            </style>
+            <thead>
+                <tr>
+                    <th colspan="3">
+                        <h1 class="yawar_heading">Sync Detail</h1>
+                        <b>
+                            Total :
+                        </b>
+                        <span>
+                           
+                            {{vm.LastSyncList.length}}
+                        </span>
+               
+    
+    
+                    </th>
+                </tr>
+                <tr id="tableHeader">
+         
+                   
+                    <th class="yawar_tdBorder yawar_heading"> <b>Sr.</b> </th>
+                    <th class="yawar_tdBorder yawar_heading"> <b>Sync Date </b> </th>
+                    <th class="yawar_tdBorder yawar_heading">  </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr ng-repeat="LastSyncObj in  vm.LastSyncList"  
+                ng-style="{ 'background-color' : (LastSyncObj.Status == true) ? 'lightgreen' : 'none' }">
+               
+                    <td class="yawar_tdBorder">
+                        {{$index + 1}}
+                    </td>
+    
+                    <td class="yawar_tdBorder">
+                        {{LastSyncObj.LastSyncDate | date:'dd-MM-yyyy      h:mma'}}
+                    
+                    </td>
+                   
+                    <td class="hide_div_in_print">
+                        <div layout-algin="end center">
+                            <md-menu>
+                                <md-button class="md-icon-button">
+                                    <md-icon md-font-icon="icon-dots-vertical" ng-click="$mdMenu.open($event)"></md-icon>
+                                </md-button>
+                                <md-menu-content width="1">
+    
+                                    <md-menu-item>
+                                        <md-button ng-click="vm.UpdateLastSyncDatetime(LastSyncObj)">
+                                            Sync Date
+                                        </md-button>
+                                    </md-menu-item>
+     
+    
+                                </md-menu-content>
+                            </md-menu>
+                        </div>
+                    </td>
+    
+    
+    
+    
+                </tr>
+    
+            </tbody>
+        </table>
+    
+
+ 
+
+    </div>
+    <!-- / CONTENT -->
+
+</div>

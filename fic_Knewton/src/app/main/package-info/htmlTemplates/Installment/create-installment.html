@@ -1,0 +1,78 @@
+<table ng-if="vm.InstallmentList.length > 0 && vm.UserInfo.UserTypeID == vm.Roles.Employee && vm.UserInfo.DesignationID == vm.Designations.Accountant"
+    class="simple" ms-responsive-table>
+    <thead>
+        <tr>
+            <th colspan="4">
+                <h1 class="yawar_heading">Create Installment</h1>
+                <p>
+                    <span ng-if="vm.StudentPackageDetail.PreviousAdmissionTypeID ==  vm.AdmissionTypes.Pre">
+                        Pre Amount = {{vm.PreInstallmentAmountObj.InstallmentAmount}} is 
+                        <span ng-if="vm.PreInstallmentAmountObj.PaidFlag == true"> Paid</span>     
+                        <span ng-if="vm.PreInstallmentAmountObj.PaidFlag != true"> Not Paid</span>     
+                    </span>
+                </p>
+            </th>
+        </tr>
+        <tr>
+            <th width="5%" class="yawar_tdBorder"> Sr #</th>
+            <th class="yawar_tdBorder"> Amount</th>
+            <th class="yawar_tdBorder"> Due Date</th>
+            <th class="yawar_tdBorder"> Action</th>
+
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr ng-repeat="installment in vm.InstallmentList">
+
+            <td class="yawar_tdBorder">
+                {{$index + 1}}
+            </td>
+            <td class="yawar_tdBorder">
+                <md-input-container flex="100" flex-gt-xs="50">
+                    <label>
+                        Amount
+                    </label>
+                    <input type="number" name="Amount" ng-blur="vm.InstallmentAmountFocusOut(installment)" ng-model="installment.amount" placeholder="Amount">
+                    <!-- <input type="number" name="Amount" ng-if="$index != 0"  ng-model="installment.amount" placeholder="Amount"> -->
+                </md-input-container>
+            </td>
+
+            <td class="yawar_tdBorder">
+                <!-- <md-input-container flex="100" flex-gt-xs="50" ng-if="installment.InstallmentTypeID != Constants.InstallmentType().Token"> -->
+                <!-- <md-input-container flex="100" flex-gt-xs="50"> -->
+                    <!-- <label>
+                        Due Date
+                    </label> -->
+                    <span  ng-if="installment.InstallmentTypeID !=vm.InstallmentTypes.Token && ($index != 0 || vm.InstallmentList.length == 1 )"> 
+                        {{installment.DueDate | date}}
+                    </span>
+                    <!-- <input ng-if="installment.InstallmentTypeID !=vm.InstallmentTypes.Token" type="text" disabled name="due_date"
+                        ng-model="installment.DueDate" placeholder="Due Date"> -->
+                    <md-datepicker ng-if="installment.InstallmentTypeID ==vm.InstallmentTypes.Token || ($index == 0 && vm.InstallmentList.length > 1 )" class="birthday-input"
+                        ng-model="installment.DueDate" md-placeholder="Due Date" required md-min-date="vm.FirstInstallmentMinDate" md-max-date="vm.FirstInstallmentMaxDate">
+                    </md-datepicker>
+                <!-- </md-input-container> -->
+            </td>
+            <td class="yawar_tdBorder">
+                <md-button ng-if="(vm.InstallmentList.length  == $index + 1 && $index > 0) && vm.IsInstallmentCreatedLoader == false"
+                    class="md-accent md-raised md-primary" ng-click="vm.RemoveInstallments($index);vm.InstallmentAmountFocusOut(installment);">
+                    Remove
+                </md-button>
+            </td>
+
+
+        </tr>
+
+    </tbody>
+</table>
+<div ng-if="vm.InstallmentList.length > 0 && vm.UserInfo.UserTypeID == vm.Roles.Employee && vm.UserInfo.DesignationID == vm.Designations.Accountant">
+    <md-button ng-disabled="vm.isStudentActive == false" ng-if="vm.IsInstallmentCreatedLoader == false" class="md-accent md-raised md-primary" ng-click="vm.CreateInstallment()">
+        <span ng-if="vm.IsInstallmentCreatedLoader == false">Create Installment</span>
+       
+    </md-button>
+    Differance: <span ng-if="vm.StudentPackageDetail.PackageTotalAmount != null && vm.StudentPackageDetail.PackageTotalAmount > 0"> {{vm.StudentPackageDetail.PackageTotalAmount - vm.SumOfAllInstallmentAmounts}} </span>
+    <span ng-if="vm.IsInstallmentCreatedLoader == true">
+        <md-progress-circular class="md-accent" md-diameter="32" md-mode="indeterminate"></md-progress-circular>
+    </span>
+</div>

@@ -1,0 +1,190 @@
+<!DOCTYPE html
+    PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Knewton</title>
+    <style type="text/css" media="print">
+        @page {
+            size: auto;
+            /* auto is the current printer page size */
+            margin: 1mm;
+            /* this affects the margin in the printer settings */
+        }
+
+        body {
+            background-color: #FFFFFF;
+            border: solid 1px black;
+            margin: 0px;
+            /* the margin on the content before printing */
+        }
+
+        @page {
+            @bottom-right {
+                content: counter(page) " of "counter(pages);
+            }
+        }
+
+        @page {
+            size: landscape
+        }
+
+        @media print {
+            #start {
+                page-break-after: none;
+            }
+        }
+
+        /* @media print {
+            .watermark {
+                display: block;
+            }
+        } */
+    </style>
+
+
+</head>
+
+<body>
+    <style>
+        .watermark {
+            position: absolute;
+            vertical-align: middle;
+            font-size: 130px;
+            z-index: -12;
+            color: #d3d3d32e;
+            margin-top: 10%;
+
+            transform: rotate(300deg);
+            -webkit-transform: rotate(300deg);
+        }
+    </style>
+
+    <div id="start" style="font-family:'Trebuchet MS', Arial, Helvetica, sans-serif;">
+
+        <table cellspacing="0" cellpadding="10" align="center" width="1005" style="border:dotted;margin-top: 30px">
+            <tbody>
+
+                <tr>
+
+                    <td width="316" valign="top" style=" border-left:dotted;" ng-repeat="abc in  vm.challanCopyLsit">
+                        <div ng-if="vm.challanInfoForPrint.blnPaid == true" class="watermark"> Paid </div>
+                        <div>
+                            <!-- <img width="60" src="http://aims.aspirecolleges.pk/assets/assets/img/Meezan_Bank.png"> -->
+                            <!-- <p style="float:right; width:246px;margin-top:-5px;text-align:justify;">
+                            <b style="font-size:11px;" > </b></br>
+
+                            <b style="font-size:12px;" > </b></p> -->
+                            <p style="font-size:10px; text-align: Center;"> <b>Company Code
+                                    :{{vm.challanInfoForPrint.BankCustomerCode}} </br>(Payable at any MBL
+                                    or MCB
+                                    Branch)</b></p>
+
+                        </div>
+                        <p align="center" style="margin-top:10px">
+                            <!-- panga -->
+                            <img src="{{vm.instituteLogo+vm.challanInfoForPrint.InstituteLogo}}" width="120"
+                                height="160px" align="middel" /> </p>
+                        <h5 align="center" style="margin-top:-15px;">
+                            <!-- <span ng-if="vm.challanInfoForPrint.StudentStageCampusTitle != null"> {{  vm.challanInfoForPrint.StudentStageCampusTitle}} </span> -->
+                            <!-- <span ng-if="vm.challanInfoForPrint.StudentStageCampusTitle == null"> {{  vm.challanInfoForPrint.AdmissionQueryCampusTitle}} </span> -->
+                            <span> {{ vm.challanInfoForPrint.CampusTitle}} </span>
+                            <br>
+                            <span ng-if="$index == 0"> Fee Invoice (Student Copy) </span>
+                            <span ng-if="$index > 0"> Fee Invoice (Bank Copy) </span>
+
+                            <br>
+                            <!-- <b> Challan No: </b>{{ vm.challanInfoForPrint.intBillID}} -->
+                            <b> Challan No: </b>{{ vm.challanInfoForPrint.ChallanNumber}}
+                        </h5>
+                        <p style="text-align:justify;font-size:12px;margin-top:-15px;">
+                            <b> Issue Date: </b> {{vm.TodayDate | date}}<br>
+                            <b> Student Id:</b> {{ vm.StudentInstallmentList[0].intStudentID}}<br>
+
+                            <b> Name: </b> {{vm.StudentInstallmentList[0].vcStudentName}}
+                            <br>
+                            <b> Father Name: </b>
+
+                            <span>
+                                {{vm.StudentInstallmentList[0].vcFatherName}}</span>
+                            <br>
+                            Class:
+
+                            <span> {{vm.StudentInstallmentList[0].vcClassName }}
+                                {{vm.StudentInstallmentList[0].vcSectionName }}
+                            </span>
+
+                            <!-- {{vm.challanInfoForPrint.SectionTitle}} -->
+
+                            <!-- <span ng-if="vm.challanInfoForPrint.StudentStageClassTitle != null"> {{ vm.challanInfoForPrint.StudentStageClassTitle}} </span>
+                        <span ng-if="vm.challanInfoForPrint.StudentStageClassTitle == null"> {{ vm.challanInfoForPrint.AdmissionQueryTitle}} </span>
+                         -->
+
+                            <br>
+                            <!-- Roll No:
+                            <span ng-if="vm.challanInfoForPrint.StudentStageRollNumber != '-999'">
+                                {{ vm.challanInfoForPrint.StudentStageRollNumber}}
+                            </span>
+                            <br> -->
+
+                            <!-- Valid Date: {{ vm.challanInfoForPrint.FinalValidDate | date }}  -->
+                        </p>
+                        <!-- <img style="margin-top:-15px;" src="http://aims.aspirecolleges.pk/assets/assets/img/qrcode_aspire.png" width="100" height="100" align="right" /> -->
+                        <p style="font-size:14px;margin-top:-15px;"><b> Due Date: </b>
+                            {{ vm.challanInfoForPrint.dtLFeedate | date}} </p>
+                        <!-- vm.challanInfoForPrint.vcDate | date}} <br> -->
+                        <!-- <p>   Installment Amount:                            {{ vm.challanInfoForPrint.InstallmentAmount}}/- </b></p> -->
+                        <!-- <p>   Installment Discount:                            {{ vm.challanInfoForPrint.InstallmentDiscount}}/- </b></p> -->
+                        <!-- <p>
+                                <b> Installment Fine: </b>
+                                <span ng-if="vm.IsChallanInvalid == false"> 0/- </span>
+                            
+                                 <span ng-if="vm.IsChallanInvalid == true"> {{
+                                    vm.challanInfoForPrint.FineAmount - }}/- </span>
+                            </p> -->
+
+                        <p> <b> Payable Amount: </b> {{ vm.challanInfoForPrint.fltTotalPayable }} /-
+                        </p>
+
+                        <!-- <p> <b> Payable Amount: </b> {{ vm.challanInfoForPrint.InstallmentAmount
+                                -vm.challanInfoForPrint.InstallmentDiscount + vm.challanInfoForPrint.FineAmount -
+                                vm.challanInfoForPrint.FineDiscount }}/-
+                                </b></p> -->
+                        <!-- <p style="font-size:10px; width:200px; margin-top:-10px;"> ({{ vm.challanInfoForPrint.ChallanNumber}})</p> -->
+                        <p style="font-size:10px;margin-top:-10px;  "></br> Payable After Due Date : __________</p>
+                        </p> <br>
+
+                        <p style="text-align:justify;font-size:12px;margin-top:-15px;">
+                            <p style="text-align:justify;font-size:12px;margin-top:-6px;">Payment Terms:</p>
+                            <p style="text-align:justify;font-size:10px;margin-top:-6px;">
+
+                                1 – The additional amount collected after due date will be donated for charitable
+                                purpose.</br>
+                                2 – Only Cash & MBL Cheque / Pay Order will be accepted.
+                            </p>
+                            </br>
+                            <p style="text-align:justify;font-size:12px;margin-top:-6px;">Note:</p>
+                            <p style="text-align:justify;font-size:10px;margin-top:-6px;">
+                                Rs. 50 Per day will be charged on late fee submission,
+                                after the due date. If fee will not be deposited within 10 days, Student will be struck
+                                Off from College. Fee once received is Non‐refundable & Non transferable.
+                            </p>
+                        </p>
+                    </td>
+
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    
+    <!-- <script src="http://aims.aspirecolleges.pk/assets/assets/plugins/jquery-1.10.1.min.js" type="text/javascript"></script> -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.10.1/jquery.min.js" type="text/javascript"></script>
+    <script type="text/javascript" id="print_jqury_script_div">
+   // window.print();
+   // window.onfocus=function(){ window.close();}
+    </script>
+</body>
+
+</html>

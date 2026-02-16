@@ -1,0 +1,350 @@
+<!-- <table ng-if="vm.UserInfo.UserTypeID == vm.Roles.Employee && vm.UserInfo.DesignationID == vm.Designations.Accountant" -->
+<table class="simple" ms-responsive-table>
+    <thead>
+        <tr>
+            <th colspan="12">
+                <h1 class="yawar_heading">Installments Information</h1>
+                <!-- <span ng-if="vm.isAmountEdit == true"> <b>Diffearnce :
+                        {{vm.DifferanceBetweenInstallmentSumAndPackage}}</b>
+                </span> -->
+                <!-- <span ng-if="vm.ShowEditReason == true">
+                    <md-input-container flex>
+                        <label>Reason</label>
+                        <md-select id="EditReason" ng-model="vm.SelectedReasonId"  placeholder="Select Reason"
+                            required>
+                            <md-option ng-repeat="reason in vm.EditReasonList" ng-value="reason.ReasonID">{{reason.Description}}
+                            </md-option>
+                        </md-select>
+                    </md-input-container>
+                </span> -->
+            </th>
+        </tr>
+        <tr>
+
+            <th width="5%" class="yawar_tdBorder"> Sr #</th>
+            <th class="yawar_tdBorder"> Challan #</th>
+            <!-- <th class="yawar_tdBorder"> Parent Challan #</th> -->
+
+            <!-- <th class="yawar_tdBorder"> Type</th> -->
+            <!-- <th class="yawar_tdBorder">
+                <span ng-if="vm.StudentPackageDetail.CategoryID == 1"> Part </span>
+                <span ng-if="vm.StudentPackageDetail.CategoryID > 1000"> Class </span>
+                <span ng-if="vm.StudentPackageDetail.CategoryID < 1000 && vm.StudentPackageDetail.CategoryID != 1">
+                    Semester </span>
+
+            </th> -->
+            <th class="yawar_tdBorder">
+                Amount
+                <!-- <md-icon ng-if=" vm.isStudentEditable == true && vm.isAmountEdit == false"
+                    ng-click="vm.isAmountEdit = true;vm.EnableEditMode();" md-font-set="icon-pencil"></md-icon> -->
+
+                <!-- <md-button ng-if="vm.isAmountEdit == true && vm.SelectedReasonId != null"
+                    class="md-accent md-raised md-primary"
+                    ng-click="vm.isAmountEdit = false;vm.EditInstallment(vm.Constants.EditInstallmentAmount)">
+                    <span>Save</span>
+                </md-button> -->
+            </th>
+
+            <th class="yawar_tdBorder">
+                Fine
+                <!-- <md-icon ng-if="vm.isStudentEditable == true && vm.isFineEdit == false"
+                    ng-click="vm.isFineEdit = true;vm.EnableEditMode();" md-font-set="icon-pencil"></md-icon>
+                <md-button ng-if="vm.isFineEdit == true && vm.SelectedReasonId != null"
+                    class="md-accent md-raised md-primary"
+                    ng-click="vm.isFineEdit = false;vm.EditInstallment(vm.Constants.EditInstallmentFine)">
+                    <span>Save</span>
+                </md-button> -->
+
+            </th>
+            <!-- <th class="yawar_tdBorder">
+                Discount
+                <md-icon ng-if="vm.isStudentEditable == true && vm.isInstallmentDiscountEdit == false"
+                    ng-click="vm.isInstallmentDiscountEdit = true;vm.EnableEditMode();" md-font-set="icon-pencil">
+                </md-icon>
+                <md-button ng-if="vm.isInstallmentDiscountEdit == true && vm.SelectedReasonId != null"
+                    class="md-accent md-raised md-primary"
+                    ng-click="vm.isInstallmentDiscountEdit = false;vm.EditInstallment(vm.Constants.EditInstallmentDiscount)">
+                    <span>Save</span>
+                </md-button>
+
+            </th> -->
+            <th class="yawar_tdBorder">
+                Due date
+                <!-- <md-icon ng-if="vm.isStudentEditable == true && vm.isDueDateEdit == false"
+                    ng-click="vm.isDueDateEdit = true;vm.EnableEditMode();" md-font-set="icon-pencil"></md-icon>
+                <md-button ng-if="vm.isDueDateEdit == true && vm.SelectedReasonId != null"
+                    class="md-accent md-raised md-primary"
+                    ng-click="vm.isDueDateEdit = false;vm.EditInstallment(vm.Constants.EditInstallmentDueDate)">
+                    <span>Save</span>
+                </md-button> -->
+
+            </th>
+            <th class="yawar_tdBorder"> Post date</th>
+            <th class="yawar_tdBorder"> Status</th>
+            <th class="yawar_tdBorder"> Action</th>
+
+
+        </tr>
+    </thead>
+    <!-- {{vm.StudentPackageDetail.InstallmentList.length}} -->
+    <!-- <tbody> -->
+
+    <!-- <tbody ng-repeat="PartWiseObj in  vm.StudentInstallmentList"
+        ng-init="vm.CalculatePartWiseSum(PartWiseObj)"> -->
+    <tbody>
+        <tr ng-repeat="installment in vm.StudentInstallmentList">
+
+            <td class="yawar_tdBorder">
+
+                <!-- <span style="margin-right: -50px;margin-bottom: 5px;"
+                    ng-if="(installment.PaidFlag != true  && installment.IsEditAllowed == false )"
+                    class="md-icon-button md-accent title" aria-label="Add">
+                    <md-icon style=" font-size:28px;color:darkred" md-font-set="icon-alert"></md-icon>
+                </span>
+                <md-button style="margin-right: -50px;margin-bottom: 5px;"
+                    ng-if="( vm.isStudentEditable == true && installment.AdmissionTypeID != 5) &&(installment.PaidFlag != true  && installment.IsEditAllowed == true ) && installment.isCreateSubInstallment == false"
+                    class="md-icon-button md-accent title" aria-label="Add"
+                    ng-click=" installment.isCreateSubInstallment = true;">
+                    <md-icon style=" font-size:28px;" md-font-set="icon-plus"></md-icon>
+                </md-button>
+                <md-button style="margin-right: -50px;margin-bottom: 5px;"
+                    ng-if="installment.isCreateSubInstallment == true && installment.IsSubInstallmentCreated == false  && installment.AdmissionTypeID != 5"
+                    class="md-icon-button md-accent title" aria-label="Add"
+                    ng-click="vm.CreateNewSubInstallment(installment)">
+                    <md-icon md-font-icon="icon-check s24"></md-icon>
+                </md-button> -->
+                <span> {{$index + 1}} </span>
+            </td>
+            <td class="yawar_tdBorder">
+                {{installment.ChallanNumber}}
+                <!-- {{installment.intBillID}} -->
+            </td>
+            <!-- <td class="yawar_tdBorder">
+                {{installment.ParentChallanNumber}}
+            </td>
+
+
+            <td class="yawar_tdBorder">
+                {{installment.AdmissionTypeTitle}}
+            </td>
+
+            <td class="yawar_tdBorder">
+                {{installment.Part}}
+            </td> -->
+
+
+            <td class="yawar_tdBorder">
+                <span> {{installment.fltTotalPayable | number :2}}</span>
+                <!-- <span
+                    ng-if="installment.PaidFlag != true   && (  installment.isCreateSubInstallment == true || (  (installment.isDirectorEdit == true ||  (vm.isAmountEdit == true  && installment.IsEditAllowed == true )  ) ))">
+                   
+                    <input ng-blur="vm.EditInstallmentAmountFocusOut(installment)" type="number"
+                        ng-model="installment.EditAmount">
+                </span> -->
+            </td>
+
+
+            <td class="yawar_tdBorder">
+                <span>
+                    {{installment.fltTotalfine  | number :0}}
+                </span>
+                <!-- <span
+                    ng-if=" (installment.isDirectorEdit == true || ( vm.isFineEdit == true && installment.IsEditAllowed == true ) )  && installment.PaidFlag != true  && installment.FineAmount > 0">
+                    <input type="number" ng-model="installment.EditFineDiscount">
+                </span> -->
+            </td>
+
+
+            <!-- <td class="yawar_tdBorder">
+                <span>
+                    {{installment.InstallmentDiscount | number :0}}
+                </span>
+                
+                <span
+                    ng-if="( vm.isInstallmentDiscountEdit == true && installment.IsEditAllowed == true )  && installment.PaidFlag != true ">
+                    <input type="number" ng-model="installment.EditInstallmentAmountDiscount">
+                </span>
+            </td> -->
+
+
+            <td class="yawar_tdBorder">
+                <span>
+                    <!-- {{installment.vcDate | date}} -->
+                    {{installment.dtLFeedate | date}}
+
+                </span>
+                <!-- <span
+                    ng-if="(installment.isDirectorEdit == true || (vm.isDueDateEdit == true && installment.IsEditAllowed == true  &&   installment.IsDateEditable == true) ) && installment.PaidFlag != true ">
+                 
+                    <md-datepicker ng-if="installment.isDirectorEdit == false" class="birthday-input"
+                        md-min-date="installment.ExtendAbleDueDate" md-max-date="installment.ExtendAbleDueDate"
+                        ng-model="installment.Status" md-placeholder="Due Date">
+                    </md-datepicker>
+                    <md-datepicker ng-if="installment.isDirectorEdit == true" class="birthday-input"
+                        ng-model="installment.EditDueDate" md-placeholder="Due Date">
+                    </md-datepicker>
+                </span> -->
+            </td>
+
+
+            <td class="yawar_tdBorder">
+                {{installment.dtBankReceiptDate | date}}
+            </td>
+
+
+            <td class="yawar_tdBorder">
+                <span class="yawar_div_Approved"
+                    ng-if="installment.blnPaid == true"> Paid </span>
+                <span class="yawar_div_Rejected"
+                    ng-if="installment.blnPaid != true"> UnPaid </span>
+                <!-- <span ng-if="installment.PaidFlag != true && installment.isDirectorEdit == true">
+                    <md-checkbox ng-model="installment.Status"></md-checkbox> Active
+                </span> -->
+            </td>
+
+
+            <td class="yawar_tdBorder">
+
+
+              
+                <md-icon style="color:purple;cursor: pointer" md-font-icon="icon-printer"
+                    ng-click="vm.GetChallanDetailByFeeInstallmentID(installment,'Print-challan-div')"></md-icon>
+             
+                <!-- <span
+                    ng-if="installment.PaidFlag != true  &&   ( vm.StudentPackageDetail.Left_Flag != true &&  vm.StudentPackageDetail.StruckOff_Flag != true) && vm.UserInfo.EmployeeEmail == 'tempdirector@aspire.com'">
+
+                    <md-icon ng-if="installment.isDirectorEdit == false" ng-click="installment.isDirectorEdit = true;"
+                        md-font-set="icon-pencil">
+                    </md-icon>
+                    <md-button ng-if="installment.isDirectorEdit == true" class="md-accent md-raised md-primary"
+                        ng-click="installment.isDirectorEdit = false;vm.DirectorEdit(installment)">
+                        <span>Save</span>
+                    </md-button>
+                </span> -->
+            </td>
+
+
+        </tr>
+
+
+        <!-- <tr ng-if="PartWiseObj.DifferanceBetweenInstallmentSumAndPackage <= -1 || PartWiseObj.DifferanceBetweenInstallmentSumAndPackage >= 1"
+            style="background-color: rgba(255, 41, 41, 0.46);">
+            <td colspan="5" class="yawar_tdBorder">
+                <b>
+                    <span ng-if="vm.StudentPackageDetail.CategoryID == 1"> Part </span>
+                    <span ng-if="vm.StudentPackageDetail.CategoryID > 1000"> Class </span>
+                    <span ng-if="vm.StudentPackageDetail.CategoryID < 1000 && vm.StudentPackageDetail.CategoryID != 1">
+                        Semester </span>
+                    {{PartWiseObj.previousTempPart }} Installment and Package Differance </b>
+            </td>
+
+
+            <td class="yawar_tdBorder">
+
+                {{PartWiseObj.DifferanceBetweenInstallmentSumAndPackage | number :0}}
+
+            </td>
+
+
+            <td colspan="6">
+
+            </td>
+
+
+
+
+
+
+
+
+        </tr>
+        <tr style="background-color: #00ff0047">
+            <td colspan="5" class="yawar_tdBorder">
+                <b>
+                    <span ng-if="vm.StudentPackageDetail.CategoryID == 1"> Part </span>
+                    <span ng-if="vm.StudentPackageDetail.CategoryID > 1000"> Class </span>
+                    <span ng-if="vm.StudentPackageDetail.CategoryID < 1000 && vm.StudentPackageDetail.CategoryID != 1">
+                        Semester </span>
+
+                    {{PartWiseObj.previousTempPart }} Total Install Amount </b>
+            </td>
+       
+
+
+            <td class="yawar_tdBorder">
+
+                {{PartWiseObj.previousTempPartTotalInstallmentAmount | number :0}}
+
+            </td>
+
+
+            <td colspan="3" class="yawar_tdBorder">
+                <b>
+                    <span ng-if="vm.StudentPackageDetail.CategoryID == 1"> Part </span>
+                    <span ng-if="vm.StudentPackageDetail.CategoryID > 1000"> Class </span>
+                    <span ng-if="vm.StudentPackageDetail.CategoryID < 1000 && vm.StudentPackageDetail.CategoryID != 1">
+                        Semester </span>
+                    {{PartWiseObj.previousTempPart}} Total Payable Amount </b>
+            </td>
+
+
+
+            <td class="yawar_tdBorder">
+                {{PartWiseObj.previousTempPartTotalPayablePackage | number :0}}
+            </td>
+
+
+            <td>
+
+            </td>
+
+
+            <td>
+
+            </td>
+
+
+
+        </tr>
+        <tr style="background-color:#3598dc63"
+            ng-if="$index == vm.StudentPartsAndPartsTotalPayableList.length - 1 && vm.StudentPartsAndPartsTotalPayableList.length > 1">
+            <td colspan="5" class="yawar_tdBorder">
+                <b> Total Installment Amount </b>
+            </td>
+           
+
+
+            <td class="yawar_tdBorder">
+
+                {{vm.PartWiseInstallmentAmountSum | number :0}}
+
+            </td>
+
+
+            <td colspan="3" class="yawar_tdBorder">
+                <b> Total Payable Amount </b>
+            </td>
+
+
+            
+
+            <td class="yawar_tdBorder">
+                {{vm.PartWisePayableAmountSum | number :0}}
+            </td>
+
+
+            <td>
+
+            </td>
+
+
+            <td>
+
+            </td>
+
+
+        </tr> -->
+
+    </tbody>
+
+</table>

@@ -1,0 +1,60 @@
+<div id="home-page" class="page-layout simple tabbed">
+
+    <!-- HEADER -->
+    <div class="header md-accent-bg" layout="row" layout-align="start center" layout-gt-sm="row" layout-align-gt-sm="space-between end">
+        <div class="user-info" layout="row" layout-align="start center" layout-gt-sm="row" layout-align-gt-sm="start center">
+
+            <div class="name" style="font-size:15px">Home Page</div>
+        </div>
+    </div>
+    <!-- / HEADER -->
+
+    <!-- CONTENT -->
+    <div class="content margin-10" flex>
+
+        <div layout="row" layout-wrap>
+
+            <div class="about" layout="column" flex="100" flex-gt-sm="50" flex-gt-md="100">
+
+                <div class="profile-box info-box work md-whiteframe-1dp" layout="column">
+                    <header class="md-accent-bg">
+                        <div class="title">
+                            <!-- <md-icon style="font-size:20px;" class="icon icon-message-processing s48"></md-icon> -->
+                            Sync Data
+                        
+                        </div>
+                    </header>
+
+                    <div class="content">
+
+                        <div layout="column" layout-gt-xs="row">
+                            <md-input-container  style="width:45%;margin-left: 50px;border-right: 5px solid black;">
+                                <md-button ng-disabled="vm.IsDownloadingLoading" class="md-accent md-raised md-primary" ng-click="vm.DownloadStudentChallansByCampusID()">
+                                    Download
+                                </md-button>
+                            </md-input-container>
+
+                            <md-input-container  style="width:45%;margin-left: 50px" >
+
+                                <input type="file" name="file" ng-disabled="vm.loader == true"  onchange="angular.element(this).scope().vm.uploadFile(this)">
+                                <md-progress-circular ng-if="vm.loader == true" class="md-accent md-hue-3" md-diameter="25px"></md-progress-circular>
+                               
+                            </md-input-container>
+                        </div>
+                     
+                        
+
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+
+     
+    <!-- / CONTENT -->
+
+</div>

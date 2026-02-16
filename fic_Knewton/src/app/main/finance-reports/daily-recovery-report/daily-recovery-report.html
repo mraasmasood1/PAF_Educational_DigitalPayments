@@ -1,0 +1,270 @@
+<div id="daily-recovery-report" class="page-layout simple fullwidth" layout="column">
+    <md-progress-linear ng-if=vm.IsLoading class="md-accent" md-mode="indeterminate"></md-progress-linear>
+    <div style="margin-left:20px">
+        <div layout="column" layout-gt-xs="row">
+
+            <md-input-container style="width:30%" ng-if="vm.UserInfo.UserTypeID == vm.Roles.Employee && (vm.UserInfo.DesignationID == vm.Designations.Director || vm.UserInfo.DesignationID == vm.Designations.CooprateAccounts)">
+                <label>Campus</label>
+                <md-select ng-model="vm.CampusID">
+                    <md-option ng-value="company.CampusID" ng-repeat="company in vm.CampusList">
+                        {{company.CampusTitle}}
+                    </md-option>
+                </md-select>
+            </md-input-container>
+            <md-input-container style="width:30%">
+                <label>Group</label>
+                <md-select ng-model="vm.GroupID">
+                    <md-option ng-value="group.GroupID" ng-repeat="group in vm.GroupList">
+                        {{group.GroupName}}
+                    </md-option>
+                </md-select>
+            </md-input-container>
+            <md-input-container style="width:30%">
+                <label>Category</label>
+                <md-select ng-model="vm.CategoryID">
+                    <md-option ng-value="category.CategoryID" ng-repeat="category in vm.CategoryList">
+                        {{category.CategoryName}}
+                    </md-option>
+                </md-select>
+            </md-input-container>
+
+            <md-input-container style="width:20%">
+                <label>Start Date</label>
+                <md-datepicker class="birthday-input" ng-model="vm.StartDate">
+                </md-datepicker>
+            </md-input-container>
+
+            <md-input-container style="width:20%">
+                <label>End Date</label>
+                <md-datepicker class="birthday-input" ng-model="vm.ToDate">
+                </md-datepicker>
+            </md-input-container>
+
+
+        </div>
+
+
+        <div layout="column" layout-gt-xs="row">
+
+            <md-input-container style="width:20%">
+                <label>Paid Status</label>
+                <md-select ng-model="vm.PaidFlag">
+
+                    <md-option ng-value=true>
+                        Paid
+                    </md-option>
+                    <md-option ng-value=false>
+                        Not Paid
+                    </md-option>
+                </md-select>
+            </md-input-container>
+
+            <md-input-container ng-if="vm.PaidFlag == true" style="width:10%">
+                <label>Bank</label>
+                <md-select ng-model="vm.bankid">
+
+                    <md-option ng-value=null>
+                        All
+                    </md-option>
+                    <md-option ng-value=1>
+                        Mezaan
+                    </md-option>
+                    <md-option ng-value=2>
+                        MCB
+                    </md-option>
+                </md-select>
+            </md-input-container>
+
+            <md-input-container style="width:30%">
+                <label>Class</label>
+                <md-select ng-model="vm.ClassID">
+                    <md-option ng-value="class.ClassID" ng-repeat="class in vm.ClassList">
+                        {{class.ClassName}}
+                    </md-option>
+                </md-select>
+            </md-input-container>
+            <md-input-container style="width:30%">
+                <label>Section</label>
+                <md-select ng-model="vm.SectionID">
+                    <md-option ng-value="section.SectionID" ng-repeat="section in vm.SectionList">
+                        {{section.SectionName}}
+                    </md-option>
+                </md-select>
+            </md-input-container>
+
+            <md-input-container>
+                <md-button ng-disabled="vm.CampusID == null" class="md-accent md-raised md-primary"
+                    ng-click="vm.GetFinanceRecoveryReport()">
+                    Submit
+                </md-button>
+            </md-input-container>
+
+
+        </div>
+    </div>
+    <div style="text-align: center" ng-if="vm.DailyRecoveryReportList.length == 0 && vm.IsLoading == false">
+        <span>No Data Found</span>
+    </div>
+    <!-- ng-if="vm.DailyRecoveryReportList.length > 0" -->
+    <div style="text-align: center" ng-if="vm.isSubmitted == true && vm.IsLoading == false">
+        <!-- <md-button style="padding: 0px;height: 30px;width: 30px;" ng-click="vm.ExportToExcel('#PrintDiv')" -->
+        <md-button style="padding: 0px;height: 30px;width: 30px;" ng-click="vm.ExportToExcel('tableDivId')"
+            class="md-accent md-icon-button" aria-label="More">
+            <md-icon md-font-icon="icon-file-excel"></md-icon>
+        </md-button>
+        <md-button style="padding: 0px;height: 30px;width: 30px;" ng-click="vm.Print('PrintDiv')"
+            class="md-accent md-icon-button" aria-label="More">
+            <md-icon md-font-icon="icon-printer"></md-icon>
+        </md-button>
+    </div>
+
+    <!-- ng-if="vm.DailyRecoveryReportList.length > 0" -->
+    <div id="tableDivId">
+        <table style="width:100%" ng-if="vm.isSubmitted == true" id="PrintDiv" class="simple" ms-responsive-table>
+            <style>
+                .yawar_heading {
+                    color: #32c5d2 !important;
+                }
+
+                .yawar_tdBorder {
+                    border: 1px solid #e7ecf1;
+                    color: black;
+                    text-align: center;
+                }
+
+                .HouseTd:parent {
+                    background-color: lightblue;
+                }
+
+                @media print {
+                    #hide_div_in_print {
+                        display: none;
+                    }
+                }
+            </style>
+            <thead>
+                <tr>
+                    <th colspan="8">
+                        <h1 class="yawar_heading">Challans Detail(Recovery Report)</h1>
+                        <b>
+                            Total :
+                        </b>
+                        <span>
+                            {{vm.DailyRecoveryReportList.length}}
+                        </span>
+                        <br>
+                        (
+                        <span style="color: lightblue"> {{vm.StartDate | date}} </span>
+                        to
+                        <span style="color: lightblue"> {{vm.ToDate | date}} </span>
+                        )
+                        <br>
+                        {{vm.SelectedCampusName}}
+                    </th>
+                    <th class="yawar_heading">
+                        <b> Total Amount: {{ vm.TotalAmount | number : 0}} </b>
+                    </th>
+                    <th colspan="5">
+
+                    </th>
+                </tr>
+                <tr id="tableHeader">
+                    <th class="yawar_tdBorder yawar_heading"> <b>Campus Title</b> </th>
+                    <th class="yawar_tdBorder yawar_heading"> <b>Programme Level</b> </th>
+                    <th class="yawar_tdBorder yawar_heading"> <b>Student Id</b> </th>
+                    <th class="yawar_tdBorder yawar_heading"> <b>Student Name</b> </th>
+                    <th class="yawar_tdBorder yawar_heading"> <b>Father Name</b> </th>
+                    <th class="yawar_tdBorder yawar_heading"> <b> Programe</b> </th>
+                    <th class="yawar_tdBorder yawar_heading"> <b> Challan Number</b> </th>
+                    <th class="yawar_tdBorder yawar_heading"> <b> Amount</b> </th>
+                    <th class="yawar_tdBorder yawar_heading"> <b> Post Date</b> </th>
+                    <th ng-if="vm.PaidFlag == true" class="yawar_tdBorder yawar_heading"> <b> Bank </b> </th>
+                    <th class="yawar_tdBorder yawar_heading"> <b> Due Date</b> </th>
+
+
+                </tr>
+            </thead>
+            <tbody>
+                <tr ng-repeat="DailyRecoveryReport in  vm.DailyRecoveryReportList"
+                    ng-init="vm.CalculateTotal(DailyRecoveryReport)">
+
+
+                    <td ng-init="vm.CalculateCampusTotalAmount(DailyRecoveryReport,$index)"
+                        style="background-color: lightgreen"
+                        ng-if="$index == 0 || DailyRecoveryReport.CampusTitle !=  vm.DailyRecoveryReportList[$index - 1].CampusTitle"
+                        class="yawar_tdBorder">
+                        <b> {{DailyRecoveryReport.CampusTitle }} </b><br>
+                        <span> ( Total: {{DailyRecoveryReport.CampusTotalAmount | number : 0}} )</span>
+                    </td>
+                    <td style="border-bottom: 0px solid !important"
+                        ng-if=" DailyRecoveryReport.CampusTitle ==  vm.DailyRecoveryReportList[$index - 1].CampusTitle">
+
+                    </td>
+
+
+
+                    <td class="yawar_tdBorder">
+                        <span class="HouseTd" ng-init="vm.CalculateCampusHouseTotalAmount(DailyRecoveryReport,$index)"
+                            ng-if="$index == 0 || DailyRecoveryReport.HouseTitle !=  vm.DailyRecoveryReportList[$index - 1].HouseTitle  || DailyRecoveryReport.CampusTitle !=  vm.DailyRecoveryReportList[$index - 1].CampusTitle">
+                            <b>{{DailyRecoveryReport.HouseTitle
+                            }} </b>
+                            <br>
+                            <span> ( Total: {{DailyRecoveryReport.CampusHouseTotalAmount | number : 0}} )</span>
+                        </span>
+                    </td>
+                    <!-- <td style="border-bottom: 0px solid !important" ng-if=" DailyRecoveryReport.HouseTitle ==  vm.DailyRecoveryReportList[$index - 1].HouseTitle"> -->
+
+                    <!-- </td> -->
+
+
+
+                    <!-- <td class="yawar_tdBorder">
+                    {{DailyRecoveryReport.StudentName }}
+                </td> -->
+
+                    <!-- <td class="yawar_tdBorder">
+                    {{DailyRecoveryReport.FatherName }}
+                </td> -->
+
+                    <!-- <td class="yawar_tdBorder">
+                    {{DailyRecoveryReport.ContactNumber }}
+                </td> -->
+
+                    <td class="yawar_tdBorder">
+                        {{DailyRecoveryReport.OracleStudentID }}
+                    </td>
+                    <td class="yawar_tdBorder">
+                        {{DailyRecoveryReport.StudentName }}
+                    </td>
+                    <td class="yawar_tdBorder">
+                        {{DailyRecoveryReport.FatherName }}
+                    </td>
+
+                    <td class="yawar_tdBorder">
+                        {{DailyRecoveryReport.ProgramTitle }}
+                    </td>
+
+                    <td class="yawar_tdBorder">
+                        {{DailyRecoveryReport.ChallanNumber }}
+                    </td>
+                    <td class="yawar_tdBorder">
+                        {{DailyRecoveryReport.InstallmentAmount | number : 0}}
+                    </td>
+                    <td style="background-color: #3598dc;" class="yawar_tdBorder">
+                        {{DailyRecoveryReport.PaidDateTime | date}}
+                    </td>
+                    <td ng-if="vm.PaidFlag == true" class="yawar_tdBorder">
+                        {{DailyRecoveryReport.BankTitle }}
+                    </td>
+                    <td class="yawar_tdBorder">
+                        {{DailyRecoveryReport.FinaldueDate | date}}
+                    </td>
+
+
+
+                </tr>
+
+            </tbody>
+        </table>
+    </div>
+</div>

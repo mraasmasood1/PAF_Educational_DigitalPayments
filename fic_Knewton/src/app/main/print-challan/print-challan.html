@@ -1,0 +1,276 @@
+<div id="forms" class="page-layout simple fullwidth doc-page" layout="column">
+
+    <!-- HEADER -->
+    <div class="header md-accent-bg" layout="row" layout-align="space-between" style="height: 68px;min-height: 68px;max-height: 68px;">
+        <div layout="column" layout-align="space-between">
+            <div class="title" style="font-size:15px;">Print Challan</div>
+        </div>
+
+
+    </div>
+    <!-- / HEADER -->
+    <!-- CONTENT -->
+
+    <div class="content" layout="column">
+        <table class="simple" ms-responsive-table>
+            <thead>
+                <tr>
+                    <th colspan="10">
+                        <h1 class="yawar_heading">
+                            Students Information
+                        </h1>
+
+                        <form name="StudentInfo">
+                            <div style="border:solid 1px;padding: 10px">
+                                <div layout="column" layout-gt-xs="row">
+
+                                    <md-input-container style="width:20%" ng-if="vm.UserInfo.UserTypeID == vm.Roles.Employee && (vm.UserInfo.DesignationID == vm.Designations.Director )">
+                                        <label>Company</label>
+                                        <md-select ng-model="vm.cmpcode" ng-change="vm.GetCampusesByCmpCode();vm.segcode=null;">
+                                            <md-option ng-if="company.CMPCODE == 4 || company.CMPCODE == 6" ng-value="company.CMPCODE"
+                                                ng-repeat="company in vm.Companies">
+                                                {{company.CMPNAME}}
+                                            </md-option>
+                                        </md-select>
+                                    </md-input-container>
+                                    <md-input-container style="width:20%" ng-if="vm.UserInfo.UserTypeID == vm.Roles.Employee && (vm.UserInfo.DesignationID == vm.Designations.Director )">
+                                        <label>Campus</label>
+
+
+                                        <md-select ng-model="vm.segcode">
+                                            <md-option ng-value="campus.SEGCODE" ng-repeat="campus in vm.Campuses">
+                                                {{campus.SEGNAME}}
+                                            </md-option>
+                                        </md-select>
+                                    </md-input-container>
+
+                                    <md-input-container>
+                                        <label>Start Date</label>
+                                        <md-datepicker class="birthday-input" ng-model="vm.StartDate">
+                                        </md-datepicker>
+                                    </md-input-container>
+
+                                    <md-input-container>
+                                        <label>End Date</label>
+                                        <md-datepicker class="birthday-input" ng-model="vm.ToDate">
+                                        </md-datepicker>
+                                    </md-input-container>
+                                    <md-input-container style="width:20%">
+                                        <label>Batch</label>
+                                        <md-select ng-model="vm.CAMPAIGN_ID" ng-change="vm.GetSectionsByProgramCampaignAndPart()">
+                                            <md-option ng-value="CAMPAIGN.CAMPAIGN_ID" ng-repeat="CAMPAIGN in vm.OracleCampaignList">
+                                                {{CAMPAIGN.CAMPAIGN_NAME}}
+                                            </md-option>
+                                        </md-select>
+                                    </md-input-container>
+
+                                </div>
+                                <div layout="column" layout-gt-xs="row">
+
+
+                                    <md-input-container style="width:20%">
+                                        <label>Programme</label>
+                                        <md-select ng-model="vm.PROGRAM_ID" ng-change="vm.GetSectionsByProgramCampaignAndPart()">
+                                            <md-option ng-value="PROGRAM.PROGRAM_ID" ng-repeat="PROGRAM in vm.OracleProgramesList">
+                                                {{PROGRAM.PROGRAM_NAME}}
+                                            </md-option>
+                                        </md-select>
+                                    </md-input-container>
+
+                                    <md-input-container style="width:33%">
+                                        <label>Part</label>
+                                        <md-select ng-model="vm.Part" ng-change="vm.GetSectionsByProgramCampaignAndPart()">
+                                            <md-option ng-value=null>
+                                                All
+                                            </md-option>
+                                            <md-option ng-value="1">
+                                                1
+                                            </md-option>
+                                            <md-option ng-value="2">
+                                                2
+                                            </md-option>
+                                        </md-select>
+                                    </md-input-container>
+
+                                    <md-input-container style="width:20%" >
+                                        <label>Section</label>
+
+
+                                        <md-select ng-model="vm.SectionBatchID">
+                                            <md-option ng-value="section.SectionBatchID" ng-repeat="section in vm.SectionList">
+                                                {{section.SectionTitle}}
+                                            </md-option>
+                                        </md-select>
+                                    </md-input-container>
+
+
+                                    <md-input-container style="width:10%">
+                                        <label>Shift</label>
+                                        <md-select ng-model="vm.ShiftID">
+                                            <md-option ng-value=null>
+                                                All
+                                            </md-option>
+                                            <md-option ng-value="1">
+                                                Morning
+                                            </md-option>
+                                            <md-option ng-value="2">
+                                                Afternoon
+                                            </md-option>
+                                        </md-select>
+                                    </md-input-container>
+
+                                    <md-input-container style="width:10%">
+                                        <label>Gender</label>
+                                        <md-select ng-model="vm.GenderID">
+                                            <md-option ng-value=null>
+                                                All
+                                            </md-option>
+                                            <md-option ng-value="1">
+                                                Male
+                                            </md-option>
+                                            <md-option ng-value="2">
+                                                Female
+                                            </md-option>
+                                        </md-select>
+                                    </md-input-container>
+
+
+                                    <md-input-container>
+                                        <md-button ng-click="vm.GetStudentInfo()" ng-disabled="StudentInfo.$invalid || vm.Loading || vm.StartDate == null || vm.ToDate == null ||  vm.segcode == null"
+                                            class="md-accent md-raised">
+                                            <center>
+                                                <md-progress-circular class="md-accent" md-diameter="20" ng-if=vm.Loading></md-progress-circular>
+                                                <span ng-if=!vm.Loading>
+                                                    Get Students
+                                                </span>
+                                            </center>
+
+                                        </md-button>
+                                    </md-input-container>
+
+                                </div>
+
+                                <!-- previuose work -->
+                                <!-- <div>
+                                    <md-button ng-click="vm.GetStudentInfo()" ng-disabled="StudentInfo.$invalid || vm.Loading"
+                                        class="md-accent md-raised">
+                                        <center>
+                                            <md-progress-circular class="md-accent" md-diameter="20" ng-if=vm.Loading></md-progress-circular>
+                                            <span ng-if=!vm.Loading>
+                                                Get Students
+                                            </span>
+                                        </center>
+
+                                    </md-button>
+                                </div> -->
+
+                            </div>
+                        </form>
+
+                    </th>
+                </tr>
+                <tr ng-if="vm.StudentList.length > 0">
+                    <th colspan="10">
+                        <md-button style="float:left" ng-disabled="vm.SelectedChallans.length == 0" class="md-accent md-raised"
+                            ng-click="vm.Print('PrintAll')">
+                            Print All Challans
+                        </md-button>
+                        <md-button style="float:left" ng-disabled="vm.SelectedChallans.length == 0" class="md-accent md-raised"
+                            ng-click="vm.Print('PrintForm')">
+                            Print Challans Form
+                        </md-button>
+                        <md-input-container style="float:right;margin: 0px;">
+                            <label>Search</label>
+                            <input type="text" ng-model="vm.Search" />
+                        </md-input-container>
+                    </th>
+                </tr>
+                <tr ng-if="vm.StudentList.length > 0">
+                    <th width="1%" class="yawar_tdBorder">
+                        <md-checkbox class="md-accent md-raised" ng-change="vm.SelectAllOrRemoveAll()" ng-model="vm.SelectAll">
+                        </md-checkbox>
+                        <md-progress-circular ng-if=vm.LoadingOnselectAll md-diameter="10" class="md-accent"></md-progress-circular>
+                    </th>
+                    <th width="5%" class="yawar_tdBorder"> Sr #</th>
+                    <th class="yawar_tdBorder"> Challan #</th>
+                    <th class="yawar_tdBorder"> Student</th>
+                    <th class="yawar_tdBorder"> Roll #</th>
+                    <th class="yawar_tdBorder">Father Name</th>
+                    <!-- <th class="yawar_tdBorder"> Batch</th> -->
+                    <th class="yawar_tdBorder"> Program</th>
+                    <th class="yawar_tdBorder"> Payable Ammount</th>
+                    <th class="yawar_tdBorder"> Due Date</th>
+                    <!-- <th class="yawar_tdBorder"> Action</th> -->
+
+                </tr>
+            </thead>
+            <tbody ng-if="vm.StudentList.length > 0">
+                <tr ng-repeat="student in vm.StudentList |filter:vm.Search">
+                    <td widtd="1%" class="yawar_tdBorder">
+                        <md-checkbox ng-change="vm.SelectOneChallan(student)" class="md-accent md-raised" ng-model="student.IsSelected">
+                        </md-checkbox>
+                    </td>
+                    <td widtd="5%" class="yawar_tdBorder"> {{$index + 1}}</td>
+                    <td class="yawar_tdBorder"> {{student.ChallanNumber}}</td>
+                    <td class="yawar_tdBorder"> {{student.FirstName}} {{student.LastName}} </td>
+                    <td class="yawar_tdBorder">
+                        <span ng-if="student.StudentStageRollNumber != '-999'">
+                            {{student.StudentStageRollNumber}}
+                        </span>
+                    </td>
+                    <td class="yawar_tdBorder">
+
+                        <!-- {{student.FatherFirstName}} {{student.FatherLastName}} -->
+                        {{student.FatherName}}
+                    </td>
+                    <!-- <td class="yawar_tdBorder">
+
+                        <span ng-if="student.AdmissionQueryBatchTitle != null && student.StudentStageBatchTitle == null">
+                            {{student.AdmissionQueryBatchTitle}}
+                        </span>
+
+                        <span ng-if="student.AdmissionQueryBatchTitle == null && student.StudentStageBatchTitle != null">
+                            {{student.StudentStageBatchTitle}}
+                        </span>
+
+                        <span ng-if="student.AdmissionQueryBatchTitle != null && student.StudentStageBatchTitle != null">
+                            {{student.StudentStageBatchTitle}}
+                        </span>
+                    </td> -->
+                    <td class="yawar_tdBorder">
+                        <!-- <span ng-if="student.StudentStageClassTitle != null"> {{ student.StudentStageClassTitle}}
+                        </span>
+                        <span ng-if="student.StudentStageClassTitle == null"> {{ student.AdmissionQueryClassTitle}}
+                        </span>
+                        {{student.SectionTitle}} -->
+                        {{student.StudentProgramTitle}}
+                    </td>
+                    <td class="yawar_tdBorder">
+                        {{ student.InstallmentAmount - student.InstallmentDiscount + student.FineAmount -  student.FineDiscount }}/-
+                    </td>
+                    <td class="yawar_tdBorder">
+                        {{ student.FinaldueDate | date}}
+                    </td>
+                    <!-- <td class="yawar_tdBorder">
+                        <md-button ng-click="vm.Print('start-' + $index)">
+                            Print Challan
+                        </md-button>
+                    </td> -->
+                </tr>
+            </tbody>
+        </table>
+        <!-- style="display: none" -->
+        <div id="Print-challan-div" style="display: none">
+            <ng-include src="'app/main/campus-wise-activities/print-challan/htmlTemplates/Challan/challan.html'" style="width:100%;"></ng-include>
+        </div>
+
+    </div>
+    <!-- / CONTENT -->
+    <div id="challan-printed_form-div" style="display: none">
+        <ng-include src="'app/main/campus-wise-activities/print-challan/htmlTemplates/Challan/challan-printed-form.html'"
+            style="width:100%;"></ng-include>
+    </div>
+    <p>
+
+    </p>
+</div>

@@ -1,0 +1,72 @@
+<div id="bank-portal" class="page-layout simple fullwidth doc-page" layout="column">
+
+    <!-- HEADER -->
+    <div class="header md-accent-bg" layout="row" layout-align="space-between"
+        style="height: 68px;min-height: 68px;max-height: 68px;">
+        <!-- <div layout="column" layout-align="space-between">
+            <div class="title" style="font-size:15px;">Student Package Detail</div>
+
+
+        </div> -->
+        <div flex="15">
+            <div class="title" style="font-size:15px;">Student Challan Detail</div>
+
+        </div>
+
+        <div flex="85">
+            <form ng-submit="vm.GetChallanDetailByFeeInstallmentID()">
+                <md-icon ng-click="vm.GetChallanDetailByFeeInstallmentID()" md-menu-align-target
+                    md-font-icon="icon-magnify" class="icon s24"></md-icon>
+                <span style="background-color: white;padding: 14px;">
+                    <input type="text" class="yawar_input" ng-model="vm.intBillID" placeholder="Search">
+                    <input type="submit" style="display: none">
+                </span>
+            </form>
+        </div>
+    </div>
+    <!-- / HEADER -->
+
+    <!-- CONTENT -->
+    <div class="content" layout="column">
+        <md-progress-linear ng-if="vm.ChallanDetailLoder == true || vm.PayChallanFlag == true" class="md-accent "
+            md-mode="indeterminate">
+        </md-progress-linear>
+
+
+
+
+
+        <div  ng-if="vm.challanInfoForPrint != null" layout="column">
+
+            <div class="content">
+                <div style="margin-left: 50%;">
+                    <md-input-container>
+                        <md-button class="md-accent md-raised md-primary" ng-disabled="vm.PayChallanFlag == true"
+                            ng-click="vm.MarkFeeInstallmentAsPaidByFeeInstallmentID()">
+                            Pay
+                        </md-button>
+                    </md-input-container>
+                </div>
+                <div layout="column" layout-gt-xs="row">
+                    <div id="Print-challan-div" style="margin-left: 20%;">
+                        <ng-include src="'app/main/bank-portal/html-templates/challan.html'" style="width:100%;">
+                        </ng-include>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+
+
+
+
+
+
+
+
+    </div>
+    <!-- / CONTENT -->
+
+</div>

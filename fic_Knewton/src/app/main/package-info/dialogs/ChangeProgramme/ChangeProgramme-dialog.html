@@ -1,0 +1,114 @@
+<!-- DIALOG -->
+<md-dialog class="classStudent-dialog" aria-label="New Task" style="width:33%">
+    <form name="contactForm" class="md-inline-form" novalidate>
+        <!-- DIALOG TOOLBAR -->
+        <!--style="background:#FFC0CB"-->
+        <!-- 
+        <md-toolbar ng-style="vm.selectedStudentDetails.GenderID===2&&{'background-color': '#FFC0CB'} || vm.selectedStudentDetails.GenderID===1&&{'background-color': '#039BE5'} ||vm.selectedStudentDetails.GenderID===3&&{'background-color': '#81AED8'} " class="md-accent md-tall profile-box info-box general md-whiteframe-1dp "
+            layout="column ">
+            <div class="md-toolbar-tools md-toolbar-tools-top " layout="row " layout-align="space-between center ">
+                <span class="title "></span>
+                <md-button class="md-icon-button " ng-click="vm.closeDialog() " aria-label="Close dialog " translate translate-attr-aria-label="CONTACTS.CLOSE_DIALOG ">
+                    <md-icon md-font-icon="icon-close "></md-icon>
+                </md-button>
+            </div>
+
+            <div class="md-toolbar-tools md-toolbar-tools-middle " flex layout="column " layout-align="center center ">
+                <div layout="column " layout-align="center center ">
+                    <div class="contact-name ">Change Section</div>
+                </div>
+            </div>
+            <md-progress-linear ng-if="DialogLoading" class="md-accent " md-mode="indeterminate"></md-progress-linear>
+        </md-toolbar> -->
+
+        <div class="md-toolbar-tools md-toolbar-tools-middle " flex layout="column " layout-align="center center ">
+            <div layout="column " layout-align="center center ">
+                <div class="contact-name ">Change Section</div>
+            </div>
+        </div>
+        <md-progress-linear ng-if="Loading" class="md-accent " md-mode="indeterminate"></md-progress-linear>
+
+        <!-- / DIALOG TOOLBAR -->
+        <!-- DIALOG CONTENT -->
+        <md-dialog-content class="padding-5" ms-scroll>
+
+
+            <span>
+                <md-input-container style="margin-top:18px" class="md-block">
+                    <label>Reason</label>
+                    <md-select id="EditReason" ng-model="vm.SelectedReasonId" placeholder="Select Reason" required>
+                        <md-option ng-repeat="reason in vm.EditReasonList" ng-value="reason.ReasonID">{{reason.Description}}
+                        </md-option>
+                    </md-select>
+                </md-input-container>
+            </span>
+            <div ng-if="vm.IsOracleStudent == false">
+                <md-input-container style="margin-top:18px" class="md-block">
+                    <label>Select Batch</label>
+                    <md-select ng-model="vm.batch" placeholder="Select batch" ng-change="vm.batchChange()" required>
+                        <md-option ng-repeat="batch in vm.BatchList" ng-value="batch.BatchID">{{batch.BatchTitle}}
+                        </md-option>
+                    </md-select>
+                </md-input-container>
+
+                <md-input-container style="margin-top:18px" class="md-block">
+                    <label>Select Class</label>
+                    <md-select ng-model="vm.ClassID" ng-change="vm.classSelected()" placeholder="Select Class" required>
+                        <md-option ng-repeat="Class in vm.classesList" ng-value="Class.ClassID">{{Class.ClassTitle}}
+                        </md-option>
+                    </md-select>
+                </md-input-container>
+
+                <md-input-container style="margin-top:18px" class="md-block">
+                    <label>Select Section</label>
+                    <md-select ng-model="vm.editStudentBatchSection.NewBatchSectionID" placeholder="Select Section"
+                        required>
+                        <md-option ng-repeat="section in vm.SectionList" ng-value="section.SectionBatchID">{{section.SectionTitle}}
+                        </md-option>
+                    </md-select>
+                </md-input-container>
+            </div>
+            <div ng-if="vm.IsOracleStudent == true">
+                <md-input-container flex>
+                    <label>Programme</label>
+                    <md-select id="Programme" ng-model="vm.SelectedOracleProgrammeId" placeholder="Select Programme" required>
+                        <md-option ng-repeat="prog in vm.OralcePrgramesList" ng-value="prog.PROGRAM_ID">{{prog.PROGRAM_NAME}}
+                        </md-option>
+                    </md-select>
+                </md-input-container>
+                <md-input-container flex>
+                    <label>Shift</label>
+                    <md-select id="Shift" ng-model="vm.SelectedShiftId" placeholder="Select Shift" required>
+                        <md-option ng-repeat="Shift in vm.OracleShiftList" ng-value="Shift.ShiftID">{{Shift.ShiftTitle}}
+                        </md-option>
+                    </md-select>
+                </md-input-container>
+                <md-input-container flex>
+                    <label>Gender</label>
+                    <md-select id="Gender" ng-model="vm.SelectedGenderId" placeholder="Select Gender" required>
+                        <md-option ng-repeat="gender in vm.GenderList" ng-value="gender.GenderID">{{gender.GenderTitle}}
+                        </md-option>
+                    </md-select>
+                </md-input-container>
+
+
+            </div>
+        </md-dialog-content>
+        <!-- / DIALOG CONTENT -->
+
+        <!-- DIALOG ACTIONS -->
+        <md-dialog-actions layout="row " layout-align="end  center ">
+            <md-button type="submit " ng-click="vm.UpdateStudentData()" ng-disabled="contactForm.$invalid || contactForm.$pristine || Loading == true"
+                class="send-button md-accent md-raised ">
+                <center>
+                    <span ng-if="!activated">Change Programe</span>
+                    <md-progress-circular ng-if="activated" class="md-accent md-hue-3" md-diameter="35px"></md-progress-circular>
+                </center>
+            </md-button>
+        </md-dialog-actions>
+        <!-- / DIALOG ACTIONS -->
+
+    </form>
+
+</md-dialog>
+<!-- / DIALOG -->

@@ -1,0 +1,111 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head ng-if="vm.SelectedChallans.length > 0">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Knewton</title>
+
+
+
+</head>
+<div id="PrintForm">
+<body ng-if="vm.SelectedChallans.length > 0">
+    <style>
+    
+        .yawar_heading {
+            color: #32c5d2 !important;
+        }
+
+        .yawar_tdBorder {
+            border: 1px solid #e7ecf1;
+            color: black;
+            text-align: center;
+        }
+
+        .yawar_input {
+            color: black;
+            width: 90%;
+            height: 34px;
+            padding: 6px 12px;
+            background-color: #fff;
+            border: 1px solid #c2cad8;
+        }
+
+        .yawar_div_Pending {
+            color: #FFF;
+            background-color: orange;
+            border-color: orange;
+            padding: 10px;
+            border-radius: 30px;
+        }
+
+        .yawar_div_Approved {
+            color: #FFF;
+            background-color: #3598dc;
+            border-color: black;
+            padding: 10px;
+            border-radius: 30px;
+        }
+
+        .yawar_div_Rejected {
+            color: #FFF;
+            background-color: #c51b26;
+            border-color: black;
+            padding: 10px;
+            border-radius: 30px;
+        }
+
+        #yawar_search_style[has-focus] {
+            border: 1px solid #1c62b9;
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.3)
+        }
+    </style>
+ 
+
+
+        <table class="simple" ms-responsive-table>
+            <thead>
+                <tr>
+                    <th width="5%" class="yawar_tdBorder"> Sr #</th>
+                    <th class="yawar_tdBorder"> Student Id</th>
+                    <th class="yawar_tdBorder"> Student Name </th>
+                    <th class="yawar_tdBorder">Father Name</th>
+                    <th class="yawar_tdBorder"> Challan No</th>
+                    <th class="yawar_tdBorder"> Due Date</th>
+                    <th class="yawar_tdBorder"> Payable Ammount</th>
+                    <th class="yawar_tdBorder"> Signature</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr ng-repeat="student in vm.SelectedChallans">
+
+                    <td widtd="5%" class="yawar_tdBorder"> {{$index + 1}}</td>
+                    <td class="yawar_tdBorder"> {{student.OracleStudentID}} </td>
+                    <td class="yawar_tdBorder"> {{student.FirstName}} {{student.LastName}} </td>
+                    <td class="yawar_tdBorder"> {{student.FatherName}} </td>
+                    <td class="yawar_tdBorder">
+                        {{student.ChallanNumber}}
+                    </td>
+                    <td class="yawar_tdBorder">
+
+                        {{ student.FinaldueDate | date}}
+
+                    </td>
+                    <td class="yawar_tdBorder">
+
+                        {{ student.InstallmentAmount - student.InstallmentDiscount + student.FineAmount }}/-
+                    </td>
+
+                    <td widtd="5%" class="yawar_tdBorder">
+
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+
+</body>
+
+</html>
